@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Inbox as InboxIcon, X } from 'lucide-react'
 import Sheet from './Sheet'
 import { getInbox, moveTask, deleteTask } from '../data/tasks'
-import { toDateKey, addDays } from '../lib/dates'
+import { todayKey, addDays } from '../lib/dates'
 
 // Botón "Bandeja" + hoja con las tareas sin fecha, para decidir cuándo hacerlas
 export default function Inbox() {
@@ -12,7 +12,7 @@ export default function Inbox() {
 
   if (!tasks?.length) return null
 
-  const today = toDateKey()
+  const today = todayKey()
 
   return (
     <>

@@ -7,7 +7,7 @@ import MonthCalendar from '../components/MonthCalendar'
 import Sheet from '../components/Sheet'
 import { getEntriesInMonth, searchEntries, getFutureSelf } from '../data/journal'
 import { CLOSING_QUESTION } from '../content/journalPrompts'
-import { toDateKey } from '../lib/dates'
+import { todayKey } from '../lib/dates'
 
 const longDate = (date) => {
   const [y, m, d] = date.split('-').map(Number)
@@ -15,7 +15,7 @@ const longDate = (date) => {
 }
 
 export default function JournalPage() {
-  const today = toDateKey()
+  const today = todayKey()
   const [month, setMonth] = useState(today.slice(0, 7))
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(null)

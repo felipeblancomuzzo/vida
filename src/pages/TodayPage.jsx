@@ -10,7 +10,7 @@ import PendingBanner from '../components/PendingBanner'
 import Timeline from '../components/Timeline'
 import TodayHabits from '../components/TodayHabits'
 import MorningCard, { ClosingInvite } from '../components/MorningCard'
-import { toDateKey } from '../lib/dates'
+import { todayKey, keyToDate } from '../lib/dates'
 
 const greetings = {
   morning: 'Buen día',
@@ -21,7 +21,7 @@ const greetings = {
 
 export default function TodayPage({ phase }) {
   const now = new Date()
-  const today = toDateKey(now)
+  const today = todayKey(now)
 
   // Cada vez que cambian las rutinas (o el día), crea las repeticiones que tocan hoy
   const routinesVersion = useLiveQuery(getRoutines, [])
@@ -31,7 +31,7 @@ export default function TodayPage({ phase }) {
   // Punto en Ajustes si pasaron más de 14 días sin guardar una copia
   const lastBackup = useLiveQuery(getLastBackup, [])
   const backupDue = lastBackup !== undefined && (!lastBackup || Date.now() - new Date(lastBackup) > 14 * 86_400_000)
-  const label = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
+  const label = keyToDate(today).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
     <section className="space-y-5">

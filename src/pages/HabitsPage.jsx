@@ -4,12 +4,12 @@ import { Plus } from 'lucide-react'
 import HabitCard from '../components/HabitCard'
 import HabitSheet from '../components/HabitSheet'
 import { getHabits } from '../data/habits'
-import { toDateKey } from '../lib/dates'
+import { todayKey } from '../lib/dates'
 
 export default function HabitsPage() {
   const habits = useLiveQuery(getHabits, [])
   const [open, setOpen] = useState(null) // null = cerrado, 'new' o un hábito
-  const today = toDateKey()
+  const today = todayKey()
 
   const build = habits?.filter((h) => h.kind !== 'avoid') ?? []
   const avoid = habits?.filter((h) => h.kind === 'avoid') ?? []

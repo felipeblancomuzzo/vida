@@ -6,11 +6,11 @@ import AutoTextarea from './AutoTextarea'
 import { getEntry, saveEntry, getFutureSelf } from '../data/journal'
 import { useAutosave } from '../hooks/useAutosave'
 import { quoteOfTheDay } from '../content/quotes'
-import { addDays } from '../lib/dates'
+import { addDays, keyToDate } from '../lib/dates'
 
 // "Abrazar el día": cita, tu Intención, lo que anoche dijiste que ibas a mejorar y tu yo en 10 años
 export default function MorningCard({ date }) {
-  const quote = quoteOfTheDay()
+  const quote = quoteOfTheDay(keyToDate(date))
   const yesterday = useLiveQuery(() => getEntry(addDays(date, -1)), [date])
   const futureSelf = useLiveQuery(getFutureSelf, [])
   const [initial, setInitial] = useState(null)
@@ -57,7 +57,8 @@ function IntentionInput({ date, initial }) {
 
 // A la tardecita y a la noche, una invitación a cerrar el día
 export function ClosingInvite({ date, phase }) {
-  const entry = useLiveQuery(() => getEntry(date), [date])
+  // null = no hay entrada todavía; undefined = cargando
+  const entry = useLiveQuery(async () => (await getEntry(date)) ?? null, [date])
   if (phase !== 'evening' && phase !== 'night') return null
   if (entry === undefined) return null
   const closed = entry && (entry.good || entry.bad || entry.improve)
