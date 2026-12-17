@@ -1,4 +1,5 @@
 import TaskList from '../components/TaskList'
+import PendingBanner from '../components/PendingBanner'
 import { quoteOfTheDay } from '../content/quotes'
 import { toDateKey } from '../lib/dates'
 
@@ -12,6 +13,7 @@ const greetings = {
 export default function TodayPage({ phase }) {
   const now = new Date()
   const quote = quoteOfTheDay(now)
+  const today = toDateKey(now)
   const label = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
@@ -30,7 +32,8 @@ export default function TodayPage({ phase }) {
         </p>
       </div>
 
-      <TaskList date={toDateKey(now)} />
+      <PendingBanner date={today} />
+      <TaskList date={today} />
     </section>
   )
 }
