@@ -42,7 +42,7 @@ export default function TaskList({ date }) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="¿Qué vas a hacer hoy?"
-          className="flex-1 bg-transparent text-sm outline-none placeholder:text-ink-soft/70"
+          className="flex-1 bg-transparent text-base outline-none placeholder:text-ink-soft/70"
         />
         <button
           type="submit"

@@ -4,6 +4,7 @@ import { DoneMessage, mmss, useElapsed } from './TimerSession'
 import { BREATH_PATTERNS, BREATH_LABELS } from '../../content/meditations'
 import { playSoftTone, vibrate } from '../../lib/sound'
 import { saveSession } from '../../data/meditation'
+import { speak, stopSpeaking, voiceSupported } from '../../lib/voice'
 
 const LENGTHS = [1, 3, 5, 10]
 const TONES = { in: 392, hold: 440, out: 330, holdOut: 294 }
@@ -11,7 +12,7 @@ const TONES = { in: 392, hold: 440, out: 330, holdOut: 294 }
 export default function BreathSession({ onClose }) {
   const [patternId, setPatternId] = useState('calm')
   const [minutes, setMinutes] = useState(3)
-  const [withSound, setWithSound] = useState(true)
+  const [sound, setSound] = useState(voiceSupported() ? 'voice' : 'tone') // voice | tone | none
   const [stage, setStage] = useState('setup')
   const [doneMinutes, setDoneMinutes] = useState(0)
   const elapsed = useElapsed(stage === 'running')
@@ -34,12 +35,14 @@ export default function BreathSession({ onClose }) {
     const step = Math.floor(elapsed / cycle) * pattern.steps.length + index
     if (step !== lastStep.current) {
       lastStep.current = step
-      if (withSound) playSoftTone(TONES[phase])
+      if (sound === 'tone') playSoftTone(TONES[phase])
+      if (sound === 'voice' && step > 0) speak(BREATH_LABELS[phase], { rate: 0.85 })
       vibrate(20)
     }
   }, [elapsed, stage]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function finish(completed) {
+    stopSpeaking()
     const mins = completed ? minutes : elapsed / 60
     setDoneMinutes(mins)
     if (mins >= 1) {
@@ -74,16 +77,26 @@ export default function BreathSession({ onClose }) {
             <p className="text-sm text-ink-soft">Duración</p>
             <Chips options={LENGTHS.map((d) => [d, `${d} min`])} value={minutes} onChange={setMinutes} />
           </div>
-          <Chips
-            options={[
-              [true, 'Con sonido'],
-              [false, 'Sin sonido'],
-            ]}
-            value={withSound}
-            onChange={setWithSound}
-          />
+          <div className="space-y-3">
+            <p className="text-sm text-ink-soft">Guía</p>
+            <Chips
+              options={[
+                ...(voiceSupported() ? [['voice', 'Voz']] : []),
+                ['tone', 'Tono'],
+                ['none', 'Silencio'],
+              ]}
+              value={sound}
+              onChange={setSound}
+            />
+          </div>
         </div>
-        <button onClick={() => setStage('running')} className="w-full rounded-full bg-accent py-3.5 text-on-accent">
+        <button
+          onClick={() => {
+            // iPhone habilita la voz solo si se usa dentro de un toque
+            if (sound === 'voice') speak(BREATH_LABELS[pattern.steps[0][0]], { rate: 0.85 })
+            setStage('running')
+          }}
+          className="w-full rounded-full bg-accent py-3.5 text-on-accent">
           Comenzar
         </button>
       </SessionShell>

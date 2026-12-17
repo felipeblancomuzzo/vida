@@ -77,13 +77,13 @@ export const AMBIENTS = [
 ]
 
 // Sonido ambiente en loop. Devuelve stop() con un fundido de salida.
-export function startAmbient(type) {
+export function startAmbient(type, volume = 1) {
   if (type === 'none') return { stop() {} }
   const ac = audio()
   const now = ac.currentTime
   const master = ac.createGain()
   master.gain.setValueAtTime(0, now)
-  master.gain.linearRampToValueAtTime(type === 'rain' ? 0.12 : 0.25, now + 3)
+  master.gain.linearRampToValueAtTime((type === 'rain' ? 0.12 : 0.25) * volume, now + 3)
   master.connect(ac.destination)
 
   const src = ac.createBufferSource()

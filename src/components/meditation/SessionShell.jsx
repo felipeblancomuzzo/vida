@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useWakeLock } from '../../hooks/useWakeLock'
 
-// Pantalla completa para una sesión: el cielo de fondo, un velo oscuro y la X para salir
+// Pantalla completa para una sesión. Fondo propio y opaco (el cielo del momento, más suave),
+// sin desenfocar lo de atrás: así el texto y la X siempre se leen nítidos.
 export default function SessionShell({ title, onClose, children }) {
   useWakeLock(true)
 
@@ -18,14 +19,22 @@ export default function SessionShell({ title, onClose, children }) {
   }, [])
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex flex-col bg-black/45 text-ink backdrop-blur-md animate-[sheet-in_300ms_ease-out]">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-accent">{title}</p>
-        <button onClick={onClose} aria-label="Salir" className="p-1 text-ink-soft">
-          <X size={22} />
+    <div className="fixed inset-0 z-50 isolate flex flex-col text-ink">
+      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: 'var(--sky-bg)' }} />
+      <div aria-hidden className="session-veil absolute inset-0 -z-10" />
+      <div aria-hidden className="grain absolute inset-0 -z-10" />
+
+      <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-[max(1.25rem,calc(env(safe-area-inset-top)+0.5rem))]">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-ink">{title}</p>
+        <button
+          onClick={onClose}
+          aria-label="Salir"
+          className="grid size-10 place-items-center rounded-full border border-card-line bg-card text-ink"
+        >
+          <X size={20} />
         </button>
       </div>
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] animate-[fade-in_400ms_ease-out]">
         {children}
       </div>
     </div>,
@@ -39,7 +48,7 @@ export function Chips({ options, value, onChange }) {
     <div className="flex flex-wrap gap-2">
       {options.map(([v, label]) => (
         <button
-          key={v}
+          key={String(v)}
           type="button"
           onClick={() => onChange(v)}
           className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${

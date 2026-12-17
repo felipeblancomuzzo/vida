@@ -96,7 +96,7 @@ function NoteField({ day, initial }) {
   useAutosave(note, (v) => setChallengeDay(day, { note: v }))
   return (
     <div className="mt-4 rounded-2xl border border-card-line bg-card px-4 py-3">
-      <AutoTextarea value={note} onChange={setNote} placeholder="¿Cómo te fue con la consigna?" className="text-sm" />
+      <AutoTextarea value={note} onChange={setNote} placeholder="¿Cómo te fue con la consigna?" className="text-base" />
     </div>
   )
 }

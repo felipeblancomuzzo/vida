@@ -166,3 +166,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [class*='tree-pulse'] { animation: none !important; }
 }
+
+/* iPhone hace zoom al tocar un campo con letra menor a 16 px: nunca más chica que eso */
+@layer base {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Sesiones de Meditar: un velo sobre el cielo para que el texto siempre se lea */
+.session-veil { background: rgb(22 32 48 / 0.45); }
+:root[data-sky="day"] .session-veil { background: rgb(255 246 232 / 0.35); }
+:root[data-sky="evening"] .session-veil { background: rgb(45 8 14 / 0.4); }
+:root[data-sky="night"] .session-veil { background: rgb(6 5 10 / 0.25); }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
