@@ -72,8 +72,8 @@
   --ink-soft: #a198b2;
   --card: rgb(14 12 20 / 0.55);
   --card-line: rgb(255 255 255 / 0.08);
-  --accent: #e89a7a;
-  --on-accent: #1a0f14;
+  --accent: #f3dcb0;
+  --on-accent: #1c1426;
 }
 
 body {
