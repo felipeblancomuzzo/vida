@@ -141,6 +141,7 @@ body {
 }
 
 /* Con el teclado abierto, la barra inferior y el botón + se esconden para dejar lugar */
-:root[data-keyboard="open"] .hide-on-keyboard {
+:root[data-keyboard="open"] .hide-on-keyboard,
+:root[data-session="on"] .hide-on-keyboard {
   display: none;
 }

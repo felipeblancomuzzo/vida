@@ -19,3 +19,8 @@ db.version(2).stores({
 db.version(3).stores({
   settings: '&key',
 })
+
+// v4: sesiones de meditación (silencio, respiración, mirar desde lejos, hablar en voz alta)
+db.version(4).stores({
+  sessions: '++id, date, kind',
+})

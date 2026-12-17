@@ -2,11 +2,13 @@ import { db } from './db'
 
 // Respaldo: todos tus datos en un archivo .json que podés guardar donde quieras
 
-const TABLES = ['tasks', 'routines', 'habits', 'habitLogs', 'journal', 'settings']
+const TABLES = ['tasks', 'routines', 'habits', 'habitLogs', 'journal', 'settings', 'sessions']
 
 export async function exportData() {
   const tables = {}
   for (const name of TABLES) tables[name] = await db.table(name).toArray()
+  // Las grabaciones de voz no entran en el archivo (son pesadas); el resto de la sesión sí
+  tables.sessions = tables.sessions.map(({ audio, ...rest }) => rest)
   const data = { app: 'vida', version: db.verno, exportedAt: new Date().toISOString(), tables }
 
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
