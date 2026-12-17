@@ -8,8 +8,8 @@
   --color-card-line: var(--card-line);
   --color-accent: var(--accent);
 
-  --font-serif: "Instrument Serif", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Archivo Variable", sans-serif;
+  --font-sans: "Archivo Variable", sans-serif;
 }
 
 /* Mañana: cielo azul, bruma blanca, franja naranja y horizonte azul noche */
@@ -116,6 +116,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .star { animation: none; opacity: 0.5; }
+}
+
+/* Títulos: Archivo extendida y apretada, al estilo Futurist Extended */
+.font-display {
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  font-weight: 500;
 }
 
 .card {

@@ -19,7 +19,7 @@ export default function TaskList({ date }) {
   return (
     <div className="card p-5">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-serif text-2xl">Tareas</h2>
+        <h2 className="font-display text-2xl">Tareas</h2>
         {tasks?.length > 0 && (
           <span className="text-xs text-ink-soft">
             {pending === 0 ? 'Todo hecho' : `${pending} pendiente${pending > 1 ? 's' : ''}`}
