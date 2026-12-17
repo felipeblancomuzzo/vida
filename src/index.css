@@ -156,3 +156,13 @@ body {
 :root[data-session="on"] .hide-on-keyboard {
   display: none;
 }
+
+/* Brillo que respira en las áreas encendidas de Tu Árbol */
+@keyframes tree-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='tree-pulse'] { animation: none !important; }
+}

@@ -24,3 +24,8 @@ db.version(3).stores({
 db.version(4).stores({
   sessions: '++id, date, kind',
 })
+
+// v5: desafío de 49 días (un registro por día del desafío)
+db.version(5).stores({
+  challenge: '&day',
+})
