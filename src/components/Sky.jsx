@@ -9,17 +9,17 @@ function makeStars(count) {
   }
   return Array.from({ length: count }, () => ({
     left: rand() * 100,
-    top: rand() * 65,
+    top: rand() * 55,
     size: rand() < 0.85 ? 1 + rand() : 2 + rand(),
     dur: 2.5 + rand() * 4,
     delay: rand() * -6,
-    max: 0.5 + rand() * 0.5,
+    max: 0.3 + rand() * 0.5,
   }))
 }
 
 // Fondo fijo: degradado del cielo + brillo + estrellas (noche) + arcos finos + grano
 export default function Sky({ phase }) {
-  const stars = useMemo(() => makeStars(90), [])
+  const stars = useMemo(() => makeStars(60), [])
 
   return (
     <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden">
@@ -41,6 +41,13 @@ export default function Sky({ phase }) {
             }}
           />
         ))}
+
+      {phase === 'night' && (
+        <>
+          <span className="moon" style={{ left: '78%', top: '15%' }} />
+          <span className="star" style={{ left: '83%', top: '13%', width: 3, height: 3, '--dur': '4s', '--delay': '0s', '--max': 0.9 }} />
+        </>
+      )}
 
       <svg className="absolute left-1/2 top-[18vh] -translate-x-1/2 w-[150vw] max-w-[900px]" viewBox="0 0 400 400">
         <defs>
