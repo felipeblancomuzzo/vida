@@ -53,7 +53,7 @@ export default function QuickAdd() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Anotar rápido"
-        className="fixed bottom-28 right-5 z-20 grid size-14 place-items-center rounded-full bg-accent text-on-accent shadow-lg shadow-black/20 transition-transform active:scale-95 md:right-[calc(50%-14rem)]"
+        className="fixed bottom-[calc(7rem+env(safe-area-inset-bottom))] right-5 z-20 grid size-14 place-items-center rounded-full bg-accent text-on-accent shadow-lg shadow-black/20 transition-transform active:scale-95 md:right-[calc(50%-14rem)]"
       >
         <Plus size={24} />
       </button>

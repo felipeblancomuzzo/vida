@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { Link } from 'react-router-dom'
+import { Settings } from 'lucide-react'
+import { getLastBackup } from '../data/backup'
 import TaskList from '../components/TaskList'
 import Inbox from '../components/Inbox'
 import { ensureRoutineInstances, getRoutines } from '../data/routines'
@@ -25,12 +28,21 @@ export default function TodayPage({ phase }) {
   useEffect(() => {
     ensureRoutineInstances(today)
   }, [today, routinesVersion])
+  // Punto en Ajustes si pasaron más de 14 días sin guardar una copia
+  const lastBackup = useLiveQuery(getLastBackup, [])
+  const backupDue = lastBackup !== undefined && (!lastBackup || Date.now() - new Date(lastBackup) > 14 * 86_400_000)
   const label = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
     <section className="space-y-5">
       <header className="pt-4 pb-6">
-        <p className="text-sm text-ink-soft first-letter:uppercase">{label}</p>
+        <div className="flex items-center justify-between">
+          <p className="text-sm text-ink-soft first-letter:uppercase">{label}</p>
+          <Link to="/ajustes" aria-label="Ajustes" className="relative p-1 text-ink-soft">
+            <Settings size={18} strokeWidth={1.5} />
+            {backupDue && <span className="absolute right-0 top-0 size-2 rounded-full bg-accent" />}
+          </Link>
+        </div>
         <h1 className="font-display text-5xl leading-[0.95] mt-2">{greetings[phase]}.</h1>
       </header>
 
