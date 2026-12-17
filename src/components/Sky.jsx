@@ -1,5 +1,26 @@
-// Fondo fijo: degradado del cielo + brillo + arcos finos + grano
-export default function Sky() {
+import { useMemo } from 'react'
+
+// Genera estrellas con posiciones fijas (mismo cielo en cada render)
+function makeStars(count) {
+  let seed = 7
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  return Array.from({ length: count }, () => ({
+    left: rand() * 100,
+    top: rand() * 65,
+    size: rand() < 0.85 ? 1 + rand() : 2 + rand(),
+    dur: 2.5 + rand() * 4,
+    delay: rand() * -6,
+    max: 0.5 + rand() * 0.5,
+  }))
+}
+
+// Fondo fijo: degradado del cielo + brillo + estrellas (noche) + arcos finos + grano
+export default function Sky({ phase }) {
+  const stars = useMemo(() => makeStars(90), [])
+
   return (
     <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden">
       <div
@@ -10,9 +31,28 @@ export default function Sky() {
         }}
       />
       <div
-        className="absolute -bottom-1/3 left-1/2 -translate-x-1/2 h-[80vh] w-[140vw] rounded-full blur-3xl opacity-70"
+        className={`absolute -bottom-1/3 left-1/2 -translate-x-1/2 h-[80vh] w-[140vw] rounded-full blur-3xl ${
+          phase === 'night' ? 'opacity-40' : 'opacity-70'
+        }`}
         style={{ background: 'radial-gradient(closest-side, var(--glow), transparent)' }}
       />
+
+      {phase === 'night' &&
+        stars.map((s, i) => (
+          <span
+            key={i}
+            className="star"
+            style={{
+              left: `${s.left}%`,
+              top: `${s.top}%`,
+              width: s.size,
+              height: s.size,
+              '--dur': `${s.dur}s`,
+              '--delay': `${s.delay}s`,
+              '--max': s.max,
+            }}
+          />
+        ))}
 
       <svg className="absolute left-1/2 top-[18vh] -translate-x-1/2 w-[150vw] max-w-[900px]" viewBox="0 0 400 400">
         <defs>

@@ -10,7 +10,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Sky />
+      <Sky phase={phase} />
       <main className="max-w-md mx-auto px-5 pt-10 pb-32 min-h-screen">
         <Routes>
           <Route path="/" element={<TodayPage phase={phase} />} />

@@ -43,16 +43,16 @@
 
 /* Noche: marrón profundo con brillo naranja abajo */
 :root[data-sky="night"] {
-  --sky-1: #1c0d06;
-  --sky-2: #2e1609;
-  --sky-3: #6a3410;
-  --sky-4: #e8892f;
-  --glow: #f4a445;
-  --ink: #f6ead8;
-  --ink-soft: #c9ae90;
-  --card: rgb(40 20 10 / 0.45);
-  --card-line: rgb(246 234 216 / 0.14);
-  --accent: #f2a649;
+  --sky-1: #050302;
+  --sky-2: #0d0603;
+  --sky-3: #2a1206;
+  --sky-4: #93461a;
+  --glow: #b85f22;
+  --ink: #f3e6d3;
+  --ink-soft: #b59a7d;
+  --card: rgb(18 9 4 / 0.5);
+  --card-line: rgb(243 230 211 / 0.1);
+  --accent: #eea04a;
 }
 
 body {
@@ -61,11 +61,34 @@ body {
   transition: color 1s ease;
 }
 
-/* Grano de película sobre los degradados */
+/* Grano de película sobre todo el fondo (ruido de alto contraste) */
 .grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.18;
-  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+:root[data-sky="night"] .grain {
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+
+/* Estrellas que titilan (solo de noche) */
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff6e8;
+  animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: var(--max); transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; opacity: 0.5; }
 }
 
 .card {
