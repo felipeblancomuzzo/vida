@@ -85,7 +85,7 @@ export default function JournalPage() {
 
       {selected && (
         <Sheet title={longDate(selected)} onClose={() => setSelected(null)}>
-          <div className="mt-4 max-h-[65vh] overflow-y-auto pr-1">
+          <div className="mt-4">
             <JournalForm date={selected} withIntention />
           </div>
         </Sheet>

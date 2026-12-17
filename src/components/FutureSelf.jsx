@@ -44,7 +44,7 @@ function FutureSelfSheet({ initial, onClose }) {
   return (
     <Sheet title="Tu yo en 10 años" onClose={onClose}>
       <p className="mt-2 text-sm text-ink-soft">{FUTURE_SELF_PROMPT}</p>
-      <div className="mt-4 max-h-[50vh] overflow-y-auto rounded-2xl border border-card-line bg-card p-4">
+      <div className="mt-4 rounded-2xl border border-card-line bg-card p-4">
         <AutoTextarea
           autoFocus
           value={value}

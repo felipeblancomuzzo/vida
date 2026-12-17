@@ -29,7 +29,7 @@ export default function Inbox() {
         <Sheet title="Bandeja" onClose={() => setOpen(false)}>
           <p className="mt-1 text-sm text-ink-soft">Lo que anotaste sin fecha. Decidí cuándo hacerlo.</p>
 
-          <ul className="mt-3 max-h-[55vh] divide-y divide-card-line overflow-y-auto">
+          <ul className="mt-3 divide-y divide-card-line">
             {tasks.map((task) => (
               <li key={task.id} className="flex items-center gap-2 py-3">
                 <span className="flex-1">{task.title}</span>

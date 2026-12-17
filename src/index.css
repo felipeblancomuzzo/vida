@@ -139,3 +139,8 @@ body {
   from { transform: translateY(24px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* Con el teclado abierto, la barra inferior y el botón + se esconden para dejar lugar */
+:root[data-keyboard="open"] .hide-on-keyboard {
+  display: none;
+}
