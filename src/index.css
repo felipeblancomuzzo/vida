@@ -1,18 +1,109 @@
 @import "tailwindcss";
 
-@theme {
-  --color-night: #0c0a09;
-  --color-surface: #1c1917;
-  --color-line: #2e2a26;
-  --color-gold: #c9a96e;
-  --color-gold-soft: #8a7550;
-  --color-parchment: #e7e0d4;
-  --color-muted: #8f877c;
+/* Colores que cambian según la hora del día (ver useSkyPhase) */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-card: var(--card);
+  --color-card-line: var(--card-line);
+  --color-accent: var(--accent);
 
-  --font-serif: "Cormorant Garamond", serif;
+  --font-serif: "Instrument Serif", serif;
   --font-sans: "Inter", sans-serif;
 }
 
+/* Mañana: cielo azul, bruma blanca, franja naranja y horizonte azul noche */
+:root,
+:root[data-sky="morning"] {
+  --sky-bg:
+    linear-gradient(162deg, transparent 38%, rgb(242 236 226 / 0.35) 46%, transparent 54%),
+    radial-gradient(ellipse 70% 30% at 15% 10%, rgb(130 165 200 / 0.45), transparent),
+    linear-gradient(180deg, #4b79ab 0%, #4f7ba8 15%, #6086a9 28%, #cbd1cf 38%, #dad7cd 45%, #dbc7b1 50%,
+      #d79c66 55%, #a8543c 60%, #62353c 65%, #2e2e39 70%, #252b37 76%, #212830 100%);
+  --glow: #e8b27a;
+  --ink: #f8f4ec;
+  --ink-soft: #d9dfe6;
+  --card: rgb(28 40 58 / 0.38);
+  --card-line: rgb(255 255 255 / 0.22);
+  --accent: #f2a65e;
+}
+
+/* Día: crema que se enciende en ámbar, naranja y rojo */
+:root[data-sky="day"] {
+  --sky-bg: linear-gradient(180deg, #f5eace 0%, #f5eace 25%, #f5e7cb 35%, #f7dca9 45%, #f7bc66 55%,
+    #f4a040 62%, #eb7c2d 70%, #db5f2f 78%, #cf4c37 86%, #c43f34 100%);
+  --glow: #f7bc66;
+  --ink: #3a1810;
+  --ink-soft: #7a4a32;
+  --card: rgb(255 248 234 / 0.55);
+  --card-line: rgb(255 255 255 / 0.6);
+  --accent: #c43f34;
+}
+
+/* Tardecita: bordó profundo que baja a rojo, naranja y una luz crema abajo a la izquierda */
+:root[data-sky="evening"] {
+  --sky-bg:
+    radial-gradient(ellipse 90% 45% at 0% 100%, #f4deb3 0%, rgb(244 171 81 / 0.65) 40%, transparent 75%),
+    radial-gradient(ellipse 60% 40% at 100% 85%, rgb(235 138 47 / 0.6), transparent),
+    linear-gradient(180deg, #430e14 0%, #490f17 20%, #761e1f 35%, #aa3329 45%, #d04a2e 55%, #dc582d 62%,
+      #e66e2c 70%, #ed8c36 78%, #f2ac56 86%, #f4c67f 100%);
+  --glow: #f4c67f;
+  --ink: #fbeedd;
+  --ink-soft: #f0c8a6;
+  --card: rgb(67 14 20 / 0.45);
+  --card-line: rgb(255 228 205 / 0.2);
+  --accent: #f6c27a;
+}
+
+/* Noche: casi negro cálido con brillo naranja tenue abajo */
+:root[data-sky="night"] {
+  --sky-bg:
+    radial-gradient(ellipse 80% 35% at 50% 110%, rgb(184 95 34 / 0.55), transparent),
+    linear-gradient(180deg, #050302 0%, #0d0603 35%, #2a1206 70%, #93461a 100%);
+  --glow: #b85f22;
+  --ink: #f3e6d3;
+  --ink-soft: #b59a7d;
+  --card: rgb(18 9 4 / 0.5);
+  --card-line: rgb(243 230 211 / 0.1);
+  --accent: #eea04a;
+}
+
 body {
-  @apply bg-night text-parchment font-sans antialiased;
+  @apply text-ink font-sans antialiased;
+  background: #212830;
+  transition: color 1s ease;
+}
+
+/* Grano de película sobre todo el fondo (ruido de alto contraste) */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+:root[data-sky="night"] .grain {
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+
+/* Estrellas que titilan (solo de noche) */
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff6e8;
+  animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: var(--max); transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; opacity: 0.5; }
+}
+
+.card {
+  @apply rounded-3xl border border-card-line bg-card backdrop-blur-xl;
 }

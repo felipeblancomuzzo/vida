@@ -11,16 +11,16 @@ const items = [
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 inset-x-0 bg-night/95 backdrop-blur border-t border-line">
-      <ul className="max-w-md mx-auto flex justify-around py-2">
+    <nav className="fixed bottom-4 inset-x-4 mx-auto max-w-md card rounded-full px-2">
+      <ul className="flex justify-around py-2">
         {items.map(({ to, label, icon: Icon }) => (
           <li key={to}>
             <NavLink
               to={to}
               end
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 px-2 py-1 text-xs transition-colors ${
-                  isActive ? 'text-gold' : 'text-muted'
+                `flex flex-col items-center gap-1 px-2 py-1 text-[11px] transition-colors ${
+                  isActive ? 'text-accent' : 'text-ink-soft'
                 }`
               }
             >

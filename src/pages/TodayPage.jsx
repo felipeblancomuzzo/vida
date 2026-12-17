@@ -1,22 +1,36 @@
-export default function TodayPage() {
-  const today = new Date().toLocaleDateString('es-AR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  })
+import TaskList from '../components/TaskList'
+import { quoteOfTheDay } from '../content/quotes'
+import { toDateKey } from '../lib/dates'
+
+const greetings = {
+  morning: 'Buen día',
+  day: 'Buenas tardes',
+  evening: 'Buenas tardes',
+  night: 'Buenas noches',
+}
+
+export default function TodayPage({ phase }) {
+  const now = new Date()
+  const quote = quoteOfTheDay(now)
+  const label = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
-    <section>
-      <p className="text-muted text-sm capitalize">{today}</p>
-      <h1 className="font-serif text-4xl text-gold mt-1">Hoy</h1>
+    <section className="space-y-5">
+      <header className="pt-4 pb-6">
+        <p className="text-sm text-ink-soft first-letter:uppercase">{label}</p>
+        <h1 className="font-serif text-6xl leading-none mt-2">{greetings[phase]}.</h1>
+      </header>
 
-      <div className="mt-6 rounded-2xl border border-line bg-surface p-5">
-        <p className="text-xs uppercase tracking-widest text-gold-soft">Abrazar el día</p>
-        <p className="font-serif text-xl mt-2 leading-snug">
-          "No es que tengamos poco tiempo, sino que perdemos mucho."
+      <div className="card p-6">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-accent">Abrazar el día</p>
+        <p className="font-serif text-2xl leading-snug mt-3">“{quote.text}”</p>
+        <p className="text-sm text-ink-soft mt-2">— {quote.author}</p>
+        <p className="mt-5 border-t border-card-line pt-4 text-sm text-ink-soft">
+          ¿Qué haría hoy tu yo de dentro de 10 años?
         </p>
-        <p className="text-muted text-sm mt-2">— Séneca</p>
       </div>
+
+      <TaskList date={toDateKey(now)} />
     </section>
   )
 }
