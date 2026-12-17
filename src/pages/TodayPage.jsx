@@ -5,6 +5,7 @@ import Inbox from '../components/Inbox'
 import { ensureRoutineInstances, getRoutines } from '../data/routines'
 import PendingBanner from '../components/PendingBanner'
 import Timeline from '../components/Timeline'
+import TodayHabits from '../components/TodayHabits'
 import { quoteOfTheDay } from '../content/quotes'
 import { toDateKey } from '../lib/dates'
 
@@ -45,6 +46,7 @@ export default function TodayPage({ phase }) {
 
       <PendingBanner date={today} />
       <Timeline date={today} />
+      <TodayHabits date={today} />
       <TaskList date={today} />
       <Inbox />
     </section>
