@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { addTask } from '../data/tasks'
 import { addRoutine } from '../data/routines'
-import { toDateKey, addDays } from '../lib/dates'
+import { todayKey, addDays } from '../lib/dates'
 import { weekdayOf } from '../lib/repeat'
 import Sheet from './Sheet'
 import TimeFields from './TimeFields'
@@ -29,7 +29,7 @@ export default function QuickAdd() {
     if (open) setTimeout(() => inputRef.current?.focus(), 50)
   }, [open])
 
-  const today = toDateKey()
+  const today = todayKey()
   const date = when === 'today' ? today : when === 'tomorrow' ? addDays(today, 1) : null
 
   async function handleSubmit(e) {

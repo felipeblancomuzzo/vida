@@ -2,18 +2,14 @@ import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Check, Repeat } from 'lucide-react'
 import { getTasksForDate, toggleTask } from '../data/tasks'
-import { timeToMinutes, minutesToTime, formatDuration, toDateKey } from '../lib/dates'
+import { timeToMinutes, minutesToTime, formatDuration, todayKey, minutesIntoDay } from '../lib/dates'
 import TaskSheet from './TaskSheet'
 
 function useNowMinutes() {
-  const [now, setNow] = useState(() => {
-    const d = new Date()
-    return d.getHours() * 60 + d.getMinutes()
-  })
+  const [now, setNow] = useState(() => minutesIntoDay())
   useEffect(() => {
     const id = setInterval(() => {
-      const d = new Date()
-      setNow(d.getHours() * 60 + d.getMinutes())
+      setNow(minutesIntoDay())
     }, 30_000)
     return () => clearInterval(id)
   }, [])
@@ -32,7 +28,7 @@ export default function Timeline({ date }) {
 
   if (!timed.length) return null
 
-  const isToday = date === toDateKey()
+  const isToday = date === todayKey()
   const nowIndex = timed.findIndex((t) => timeToMinutes(t.time) > now)
   const markerAt = !isToday ? -1 : nowIndex === -1 ? timed.length : nowIndex
 

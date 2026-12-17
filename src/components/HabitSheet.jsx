@@ -8,11 +8,11 @@ import { addHabit, updateHabit, archiveHabit, deleteHabit, getHabitDates, toggle
 import { currentStreak, bestStreak, rate30, cleanDays } from '../lib/habitStats'
 import { streakMessage, cleanMessage } from '../content/habitMessages'
 import { PRESETS, weekdayOf } from '../lib/repeat'
-import { toDateKey } from '../lib/dates'
+import { todayKey } from '../lib/dates'
 
 // Crear un hábito (habit = null) o ver su progreso y editarlo
 export default function HabitSheet({ habit, onClose }) {
-  const today = toDateKey()
+  const today = todayKey()
   const creating = !habit
   const [title, setTitle] = useState(habit?.title ?? '')
   const [kind, setKind] = useState(habit?.kind ?? 'build')

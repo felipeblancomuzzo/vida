@@ -34,3 +34,23 @@ export function formatDuration(min) {
   const m = min % 60
   return m ? `${h} h ${m}` : `${h} h`
 }
+
+// El día de Vida termina a las 5:00, igual que la noche: lo que hacés entre las 00:00
+// y las 5:00 cuenta para el día anterior (cierre del día, tareas, hábitos y rachas).
+export const DAY_START_HOUR = 5
+
+export function todayKey(now = new Date()) {
+  return toDateKey(new Date(now.getTime() - DAY_START_HOUR * 3_600_000))
+}
+
+// Convierte "YYYY-MM-DD" en un Date a las 12:00 de ese día (para mostrarlo con formato)
+export function keyToDate(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number)
+  return new Date(y, m - 1, d, 12)
+}
+
+// Minutos desde la medianoche del día de Vida: después de las 00:00 sigue contando (24:30 = 1470)
+export function minutesIntoDay(now = new Date()) {
+  const m = now.getHours() * 60 + now.getMinutes()
+  return now.getHours() < DAY_START_HOUR ? m + 1440 : m
+}
