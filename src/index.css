@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0c0a09;
+  --color-surface: #1c1917;
+  --color-line: #2e2a26;
+  --color-gold: #c9a96e;
+  --color-gold-soft: #8a7550;
+  --color-parchment: #e7e0d4;
+  --color-muted: #8f877c;
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  @apply bg-night text-parchment font-sans antialiased;
+}
