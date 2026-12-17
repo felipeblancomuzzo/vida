@@ -1,6 +1,7 @@
 import { db } from './db'
 
-// Capa de datos de tareas: las pantallas usan estas funciones, nunca la base directo
+// Capa de datos de tareas: las pantallas usan estas funciones, nunca la base directo.
+// date = null significa "Sin fecha" (bandeja de entrada).
 
 export function addTask(title, date, { time = null, duration = null } = {}) {
   const clean = title.trim()
@@ -31,21 +32,31 @@ export function moveTasks(ids, date) {
   return db.tasks.where('id').anyOf(ids).modify({ date })
 }
 
-export function deleteTask(id) {
-  return db.tasks.delete(id)
+// Una repetición borrada se marca como salteada, así la serie no la vuelve a crear ese día
+export function deleteTask(task) {
+  if (task.routineId) return db.tasks.update(task.id, { skipped: 1 })
+  return db.tasks.delete(task.id)
 }
 
+const visible = (t) => !t.skipped
+
 export async function getTasksForDate(date) {
-  const tasks = await db.tasks.where('date').equals(date).toArray()
+  const tasks = await db.tasks.where('date').equals(date).filter(visible).toArray()
   // Pendientes primero, después por orden de creación
   return tasks.sort((a, b) => a.done - b.done || a.createdAt - b.createdAt)
 }
 
-// Tareas sin hacer de días anteriores a la fecha dada
+// Tareas sueltas sin hacer de días anteriores (las que se repiten no se arrastran)
 export function getPendingBefore(date) {
   return db.tasks
     .where('date')
     .below(date)
-    .filter((t) => !t.done)
+    .filter((t) => visible(t) && !t.done && !t.routineId)
     .toArray()
+}
+
+// Bandeja de entrada: tareas sin fecha, más nuevas primero
+export async function getInbox() {
+  const tasks = await db.tasks.filter((t) => t.date == null && visible(t)).toArray()
+  return tasks.sort((a, b) => b.createdAt - a.createdAt)
 }

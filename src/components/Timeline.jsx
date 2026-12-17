@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Check } from 'lucide-react'
+import { Check, Repeat } from 'lucide-react'
 import { getTasksForDate, toggleTask } from '../data/tasks'
 import { timeToMinutes, minutesToTime, formatDuration, toDateKey } from '../lib/dates'
-import ScheduleSheet from './ScheduleSheet'
+import TaskSheet from './TaskSheet'
 
 function useNowMinutes() {
   const [now, setNow] = useState(() => {
@@ -78,7 +78,10 @@ export default function Timeline({ date }) {
                   </button>
 
                   <button onClick={() => setEditing(task)} className="flex-1 text-left">
-                    <p className={done ? 'line-through opacity-45' : ''}>{task.title}</p>
+                    <p className={done ? 'line-through opacity-45' : ''}>
+                      {task.title}
+                      {task.routineId && <Repeat size={12} className="ml-1.5 inline text-ink-soft" aria-label="Se repite" />}
+                    </p>
                     <p className="mt-0.5 text-xs text-ink-soft">
                       {minutesToTime(start)} – {minutesToTime(end)} · {formatDuration(task.duration ?? 30)}
                       {running && <span className="ml-1 text-accent">· ahora</span>}
@@ -92,7 +95,7 @@ export default function Timeline({ date }) {
         {markerAt === timed.length && <NowMarker now={now} />}
       </ol>
 
-      {editing && <ScheduleSheet task={editing} onClose={() => setEditing(null)} />}
+      {editing && <TaskSheet task={editing} onClose={() => setEditing(null)} />}
     </div>
   )
 }

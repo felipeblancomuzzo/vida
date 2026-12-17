@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react'
+import Sheet from './Sheet'
+import TimeFields from './TimeFields'
+import RepeatFields from './RepeatFields'
+import { scheduleTask } from '../data/tasks'
+import { getRoutine, makeRoutineFromTask, updateRoutine, stopRoutine } from '../data/routines'
+import { weekdayOf, repeatLabel } from '../lib/repeat'
+
+// Detalles de una tarea: hora, duración y repetición
+export default function TaskSheet({ task, onClose }) {
+  const [time, setTime] = useState(task.time ?? null)
+  const [duration, setDuration] = useState(task.duration ?? 30)
+  const [days, setDays] = useState([])
+  const [routine, setRoutine] = useState(null)
+
+  useEffect(() => {
+    if (!task.routineId) return
+    getRoutine(task.routineId).then((r) => {
+      if (!r) return
+      setRoutine(r)
+      setDays(r.days)
+    })
+  }, [task.routineId])
+
+  async function save() {
+    await scheduleTask(task.id, time, duration)
+    const schedule = { time, duration: time ? duration : null }
+
+    if (routine && days.length) await updateRoutine(routine.id, { days, ...schedule })
+    else if (routine && !days.length) await stopRoutine(routine.id)
+    else if (!routine && days.length && task.date) await makeRoutineFromTask({ ...task, ...schedule }, days)
+
+    onClose()
+  }
+
+  return (
+    <Sheet title="Detalles" onClose={onClose}>
+      <p className="mt-1 truncate text-sm text-ink-soft">
+        {task.title}
+        {routine && <span> · {repeatLabel(routine.days)}</span>}
+      </p>
+
+      <div className="mt-5">
+        <TimeFields time={time} duration={duration} onTime={setTime} onDuration={setDuration} />
+      </div>
+
+      {task.date && (
+        <div className="mt-5 border-t border-card-line pt-4">
+          <RepeatFields days={days} onChange={setDays} startDay={weekdayOf(task.date)} />
+        </div>
+      )}
+
+      <div className="mt-6 flex items-center justify-between">
+        {task.time ? (
+          <button
+            type="button"
+            onClick={() => setTime(null)}
+            className="text-sm text-ink-soft underline underline-offset-4"
+          >
+            Quitar hora
+          </button>
+        ) : (
+          <span />
+        )}
+        <button type="button" onClick={save} className="rounded-full bg-accent px-5 py-2 text-sm text-on-accent">
+          Guardar
+        </button>
+      </div>
+    </Sheet>
+  )
+}
