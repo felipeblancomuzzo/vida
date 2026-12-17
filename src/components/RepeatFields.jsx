@@ -8,8 +8,9 @@ const OPTIONS = [
 ]
 
 // Elegir cada cuánto se repite una tarea. days = [] significa que no se repite.
-export default function RepeatFields({ days, onChange, startDay }) {
+export default function RepeatFields({ days, onChange, startDay, label = 'Repetir', allowNone = true }) {
   const preset = presetOf(days)
+  const options = allowNone ? OPTIONS : OPTIONS.filter(([value]) => value !== 'none')
 
   function choose(option) {
     if (option === 'custom') onChange(days.length && preset === 'custom' ? days : [startDay])
@@ -23,10 +24,10 @@ export default function RepeatFields({ days, onChange, startDay }) {
 
   return (
     <div className="space-y-3">
-      <span className="text-sm text-ink-soft">Repetir</span>
+      <span className="text-sm text-ink-soft">{label}</span>
 
       <div className="flex flex-wrap gap-2">
-        {OPTIONS.map(([value, label]) => (
+        {options.map(([value, text]) => (
           <button
             key={value}
             type="button"
@@ -35,7 +36,7 @@ export default function RepeatFields({ days, onChange, startDay }) {
               preset === value ? 'border-accent bg-accent text-on-accent' : 'border-card-line text-ink-soft'
             }`}
           >
-            {label}
+            {text}
           </button>
         ))}
       </div>
