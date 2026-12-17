@@ -12,41 +12,54 @@
   --font-sans: "Inter", sans-serif;
 }
 
-/* Mañana: cielo celeste que baja a crema y un toque de ámbar */
+/* Mañana: cielo azul, bruma blanca, franja naranja y horizonte azul noche */
 :root,
 :root[data-sky="morning"] {
-  --sky-1: #5f9bd0;
-  --sky-2: #a9cbe6;
-  --sky-3: #f4e7d2;
-  --sky-4: #f6c27a;
-  --glow: #f9a94b;
-  --ink: #2b1a10;
-  --ink-soft: #6b5240;
-  --card: rgb(255 250 242 / 0.55);
-  --card-line: rgb(255 255 255 / 0.6);
-  --accent: #d9622b;
+  --sky-bg:
+    linear-gradient(162deg, transparent 38%, rgb(242 236 226 / 0.35) 46%, transparent 54%),
+    radial-gradient(ellipse 70% 30% at 15% 10%, rgb(130 165 200 / 0.45), transparent),
+    linear-gradient(180deg, #4b79ab 0%, #4f7ba8 15%, #6086a9 28%, #cbd1cf 38%, #dad7cd 45%, #dbc7b1 50%,
+      #d79c66 55%, #a8543c 60%, #62353c 65%, #2e2e39 70%, #252b37 76%, #212830 100%);
+  --glow: #e8b27a;
+  --ink: #f8f4ec;
+  --ink-soft: #d9dfe6;
+  --card: rgb(28 40 58 / 0.38);
+  --card-line: rgb(255 255 255 / 0.22);
+  --accent: #f2a65e;
 }
 
-/* Día: crema que se enciende en ámbar y naranja */
+/* Día: crema que se enciende en ámbar, naranja y rojo */
 :root[data-sky="day"] {
-  --sky-1: #f6ecdb;
-  --sky-2: #f5dcae;
-  --sky-3: #f3b04d;
-  --sky-4: #e5652a;
-  --glow: #ffd27a;
-  --ink: #2b1a10;
-  --ink-soft: #6e4f36;
-  --card: rgb(255 248 236 / 0.6);
-  --card-line: rgb(255 255 255 / 0.65);
-  --accent: #c7461d;
+  --sky-bg: linear-gradient(180deg, #f5eace 0%, #f5eace 25%, #f5e7cb 35%, #f7dca9 45%, #f7bc66 55%,
+    #f4a040 62%, #eb7c2d 70%, #db5f2f 78%, #cf4c37 86%, #c43f34 100%);
+  --glow: #f7bc66;
+  --ink: #3a1810;
+  --ink-soft: #7a4a32;
+  --card: rgb(255 248 234 / 0.55);
+  --card-line: rgb(255 255 255 / 0.6);
+  --accent: #c43f34;
 }
 
-/* Noche: marrón profundo con brillo naranja abajo */
+/* Tardecita: bordó profundo que baja a rojo, naranja y una luz crema abajo a la izquierda */
+:root[data-sky="evening"] {
+  --sky-bg:
+    radial-gradient(ellipse 90% 45% at 0% 100%, #f4deb3 0%, rgb(244 171 81 / 0.65) 40%, transparent 75%),
+    radial-gradient(ellipse 60% 40% at 100% 85%, rgb(235 138 47 / 0.6), transparent),
+    linear-gradient(180deg, #430e14 0%, #490f17 20%, #761e1f 35%, #aa3329 45%, #d04a2e 55%, #dc582d 62%,
+      #e66e2c 70%, #ed8c36 78%, #f2ac56 86%, #f4c67f 100%);
+  --glow: #f4c67f;
+  --ink: #fbeedd;
+  --ink-soft: #f0c8a6;
+  --card: rgb(67 14 20 / 0.45);
+  --card-line: rgb(255 228 205 / 0.2);
+  --accent: #f6c27a;
+}
+
+/* Noche: casi negro cálido con brillo naranja tenue abajo */
 :root[data-sky="night"] {
-  --sky-1: #050302;
-  --sky-2: #0d0603;
-  --sky-3: #2a1206;
-  --sky-4: #93461a;
+  --sky-bg:
+    radial-gradient(ellipse 80% 35% at 50% 110%, rgb(184 95 34 / 0.55), transparent),
+    linear-gradient(180deg, #050302 0%, #0d0603 35%, #2a1206 70%, #93461a 100%);
   --glow: #b85f22;
   --ink: #f3e6d3;
   --ink-soft: #b59a7d;
@@ -57,7 +70,7 @@
 
 body {
   @apply text-ink font-sans antialiased;
-  background: var(--sky-1);
+  background: #212830;
   transition: color 1s ease;
 }
 

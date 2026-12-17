@@ -5,6 +5,7 @@ import { toDateKey } from '../lib/dates'
 const greetings = {
   morning: 'Buen día',
   day: 'Buenas tardes',
+  evening: 'Buenas tardes',
   night: 'Buenas noches',
 }
 

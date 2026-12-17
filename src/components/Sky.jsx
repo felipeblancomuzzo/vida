@@ -23,19 +23,7 @@ export default function Sky({ phase }) {
 
   return (
     <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden">
-      <div
-        className="absolute inset-0 transition-[background] duration-1000"
-        style={{
-          background:
-            'linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 35%, var(--sky-3) 70%, var(--sky-4) 100%)',
-        }}
-      />
-      <div
-        className={`absolute -bottom-1/3 left-1/2 -translate-x-1/2 h-[80vh] w-[140vw] rounded-full blur-3xl ${
-          phase === 'night' ? 'opacity-40' : 'opacity-70'
-        }`}
-        style={{ background: 'radial-gradient(closest-side, var(--glow), transparent)' }}
-      />
+      <div className="absolute inset-0" style={{ background: 'var(--sky-bg)' }} />
 
       {phase === 'night' &&
         stars.map((s, i) => (
