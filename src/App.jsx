@@ -5,6 +5,7 @@ import QuickAdd from './components/QuickAdd'
 import TodayPage from './pages/TodayPage'
 import ComingSoon from './pages/ComingSoon'
 import HabitsPage from './pages/HabitsPage'
+import JournalPage from './pages/JournalPage'
 import { useSkyPhase } from './hooks/useSkyPhase'
 
 export default function App() {
@@ -17,7 +18,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<TodayPage phase={phase} />} />
           <Route path="/habitos" element={<HabitsPage />} />
-          <Route path="/diario" element={<ComingSoon title="Diario" />} />
+          <Route path="/diario" element={<JournalPage />} />
           <Route path="/meditar" element={<ComingSoon title="Meditar" />} />
           <Route path="/arbol" element={<ComingSoon title="Tu Árbol" />} />
         </Routes>

@@ -6,7 +6,7 @@ import { ensureRoutineInstances, getRoutines } from '../data/routines'
 import PendingBanner from '../components/PendingBanner'
 import Timeline from '../components/Timeline'
 import TodayHabits from '../components/TodayHabits'
-import { quoteOfTheDay } from '../content/quotes'
+import MorningCard, { ClosingInvite } from '../components/MorningCard'
 import { toDateKey } from '../lib/dates'
 
 const greetings = {
@@ -18,7 +18,6 @@ const greetings = {
 
 export default function TodayPage({ phase }) {
   const now = new Date()
-  const quote = quoteOfTheDay(now)
   const today = toDateKey(now)
 
   // Cada vez que cambian las rutinas (o el día), crea las repeticiones que tocan hoy
@@ -35,14 +34,8 @@ export default function TodayPage({ phase }) {
         <h1 className="font-display text-5xl leading-[0.95] mt-2">{greetings[phase]}.</h1>
       </header>
 
-      <div className="card p-6">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-accent">Abrazar el día</p>
-        <p className="font-display text-xl leading-snug mt-3">“{quote.text}”</p>
-        <p className="text-sm text-ink-soft mt-2">— {quote.author}</p>
-        <p className="mt-5 border-t border-card-line pt-4 text-sm text-ink-soft">
-          ¿Qué haría hoy tu yo de dentro de 10 años?
-        </p>
-      </div>
+      <ClosingInvite date={today} phase={phase} />
+      <MorningCard date={today} />
 
       <PendingBanner date={today} />
       <Timeline date={today} />
