@@ -3,15 +3,20 @@ import { db } from './db'
 // Capa de datos de tareas: las pantallas usan estas funciones, nunca la base directo.
 // date = null significa "Sin fecha" (bandeja de entrada).
 
-export function addTask(title, date, { time = null, duration = null } = {}) {
+export function addTask(title, date, { time = null, duration = null, area = null } = {}) {
   const clean = title.trim()
   if (!clean) return
-  return db.tasks.add({ title: clean, date, time, duration, done: 0, createdAt: Date.now() })
+  return db.tasks.add({ title: clean, date, time, duration, area, done: 0, createdAt: Date.now() })
 }
 
 // Hora "HH:MM" y duración en minutos; null en ambos quita la hora
 export function scheduleTask(id, time, duration) {
   return db.tasks.update(id, { time, duration: time ? duration : null })
+}
+
+// Área de Tu Árbol (o null)
+export function setTaskArea(id, area) {
+  return db.tasks.update(id, { area })
 }
 
 export function toggleTask(task) {

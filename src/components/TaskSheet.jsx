@@ -2,16 +2,18 @@ import { useEffect, useState } from 'react'
 import Sheet from './Sheet'
 import TimeFields from './TimeFields'
 import RepeatFields from './RepeatFields'
-import { scheduleTask } from '../data/tasks'
+import AreaPicker from './AreaPicker'
+import { scheduleTask, setTaskArea } from '../data/tasks'
 import { getRoutine, makeRoutineFromTask, updateRoutine, stopRoutine } from '../data/routines'
 import { weekdayOf, repeatLabel } from '../lib/repeat'
 
-// Detalles de una tarea: hora, duración y repetición
+// Detalles de una tarea: hora, duración, repetición y área de Tu Árbol
 export default function TaskSheet({ task, onClose }) {
   const [time, setTime] = useState(task.time ?? null)
   const [duration, setDuration] = useState(task.duration ?? 30)
   const [days, setDays] = useState([])
   const [routine, setRoutine] = useState(null)
+  const [area, setArea] = useState(task.area ?? null)
 
   useEffect(() => {
     if (!task.routineId) return
@@ -24,7 +26,8 @@ export default function TaskSheet({ task, onClose }) {
 
   async function save() {
     await scheduleTask(task.id, time, duration)
-    const schedule = { time, duration: time ? duration : null }
+    await setTaskArea(task.id, area)
+    const schedule = { time, duration: time ? duration : null, area }
 
     if (routine && days.length) await updateRoutine(routine.id, { days, ...schedule })
     else if (routine && !days.length) await stopRoutine(routine.id)
@@ -42,6 +45,10 @@ export default function TaskSheet({ task, onClose }) {
 
       <div className="mt-5">
         <TimeFields time={time} duration={duration} onTime={setTime} onDuration={setDuration} />
+      </div>
+
+      <div className="mt-5 border-t border-card-line pt-4">
+        <AreaPicker value={area} onChange={setArea} />
       </div>
 
       {task.date && (

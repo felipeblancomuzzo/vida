@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Flame, Trophy, Percent, Archive, Trash2 } from 'lucide-react'
 import Sheet from './Sheet'
 import RepeatFields from './RepeatFields'
+import AreaPicker from './AreaPicker'
 import YearHeatmap from './YearHeatmap'
 import { addHabit, updateHabit, archiveHabit, deleteHabit, getHabitDates, toggleHabitDay } from '../data/habits'
 import { currentStreak, bestStreak, rate30, cleanDays } from '../lib/habitStats'
@@ -17,6 +18,7 @@ export default function HabitSheet({ habit, onClose }) {
   const [title, setTitle] = useState(habit?.title ?? '')
   const [kind, setKind] = useState(habit?.kind ?? 'build')
   const [days, setDays] = useState(habit?.days ?? PRESETS.daily)
+  const [area, setArea] = useState(habit?.area ?? null)
   const [confirmDelete, setConfirmDelete] = useState(false)
 
   const logged = useLiveQuery(() => (habit ? getHabitDates(habit.id) : new Set()), [habit?.id])
@@ -25,8 +27,8 @@ export default function HabitSheet({ habit, onClose }) {
     e.preventDefault()
     if (!title.trim()) return
     const finalDays = kind === 'avoid' ? PRESETS.daily : days
-    if (creating) await addHabit({ title, kind, days: finalDays, startDate: today })
-    else await updateHabit(habit.id, { title: title.trim(), days: finalDays })
+    if (creating) await addHabit({ title, kind, days: finalDays, startDate: today, area })
+    else await updateHabit(habit.id, { title: title.trim(), days: finalDays, area })
     onClose()
   }
 
@@ -72,6 +74,8 @@ export default function HabitSheet({ habit, onClose }) {
           {!avoid && (
             <RepeatFields days={days} onChange={setDays} startDay={weekdayOf(today)} label="Qué días" allowNone={false} />
           )}
+
+          {!avoid && <AreaPicker value={area} onChange={setArea} />}
         </div>
       </div>
 

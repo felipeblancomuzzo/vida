@@ -3,10 +3,10 @@ import { db } from './db'
 // Hábitos: kind 'build' (algo que querés construir) o 'avoid' (algo que querés dejar).
 // habitLogs guarda un registro por día: en 'build' = lo hiciste, en 'avoid' = recaíste.
 
-export function addHabit({ title, kind = 'build', days, startDate }) {
+export function addHabit({ title, kind = 'build', days, startDate, area = null }) {
   const clean = title.trim()
   if (!clean) return
-  return db.habits.add({ title: clean, kind, days, startDate, archived: 0, createdAt: Date.now() })
+  return db.habits.add({ title: clean, kind, days, startDate, area, archived: 0, createdAt: Date.now() })
 }
 
 export function updateHabit(id, changes) {

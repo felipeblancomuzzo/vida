@@ -9,6 +9,7 @@ import { ensureRoutineInstances, getRoutines } from '../data/routines'
 import PendingBanner from '../components/PendingBanner'
 import Timeline from '../components/Timeline'
 import TodayHabits from '../components/TodayHabits'
+import { OmerToday } from '../components/tree/OmerCard'
 import MorningCard, { ClosingInvite } from '../components/MorningCard'
 import { todayKey, keyToDate } from '../lib/dates'
 
@@ -48,6 +49,7 @@ export default function TodayPage({ phase }) {
 
       <ClosingInvite date={today} phase={phase} />
       <MorningCard date={today} />
+      <OmerToday />
 
       <PendingBanner date={today} />
       <Timeline date={today} />

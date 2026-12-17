@@ -7,6 +7,7 @@ import { weekdayOf } from '../lib/repeat'
 import Sheet from './Sheet'
 import TimeFields from './TimeFields'
 import RepeatFields from './RepeatFields'
+import AreaPicker from './AreaPicker'
 
 const WHEN = [
   ['today', 'Hoy'],
@@ -22,6 +23,7 @@ export default function QuickAdd() {
   const [time, setTime] = useState(null)
   const [duration, setDuration] = useState(30)
   const [days, setDays] = useState([])
+  const [area, setArea] = useState(null)
   const [saved, setSaved] = useState(false)
   const inputRef = useRef(null)
 
@@ -35,7 +37,7 @@ export default function QuickAdd() {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!title.trim()) return
-    const schedule = { time: date ? time : null, duration: date && time ? duration : null }
+    const schedule = { time: date ? time : null, duration: date && time ? duration : null, area }
 
     if (date && days.length) await addRoutine({ title, days, startDate: date, ...schedule })
     else await addTask(title, date, schedule)
@@ -43,6 +45,7 @@ export default function QuickAdd() {
     setTitle('')
     setTime(null)
     setDays([])
+    setArea(null)
     setSaved(true)
     setTimeout(() => setSaved(false), 1200)
     inputRef.current?.focus()
@@ -89,6 +92,10 @@ export default function QuickAdd() {
               <RepeatFields days={days} onChange={setDays} startDay={weekdayOf(date)} />
             </div>
           )}
+
+          <div className="mt-4 border-t border-card-line pt-4">
+            <AreaPicker value={area} onChange={setArea} />
+          </div>
 
           <div className="mt-5 flex justify-end">
             <button

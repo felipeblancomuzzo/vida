@@ -3,10 +3,10 @@ import Sky from './components/Sky'
 import BottomNav from './components/BottomNav'
 import QuickAdd from './components/QuickAdd'
 import TodayPage from './pages/TodayPage'
-import ComingSoon from './pages/ComingSoon'
 import HabitsPage from './pages/HabitsPage'
 import JournalPage from './pages/JournalPage'
 import MeditatePage from './pages/MeditatePage'
+import TreePage from './pages/TreePage'
 import SettingsPage from './pages/SettingsPage'
 import { useEffect } from 'react'
 import { requestPersistence } from './data/backup'
@@ -32,7 +32,7 @@ export default function App() {
           <Route path="/habitos" element={<HabitsPage />} />
           <Route path="/diario" element={<JournalPage />} />
           <Route path="/meditar" element={<MeditatePage />} />
-          <Route path="/arbol" element={<ComingSoon title="Tu Árbol" />} />
+          <Route path="/arbol" element={<TreePage />} />
           <Route path="/ajustes" element={<SettingsPage />} />
         </Routes>
       </main>

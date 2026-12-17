@@ -10,10 +10,10 @@ export function repeatsOn(routine, dateKey) {
   return dateKey >= routine.startDate && routine.days.includes(weekdayOf(dateKey))
 }
 
-export async function addRoutine({ title, time = null, duration = null, days, startDate }) {
+export async function addRoutine({ title, time = null, duration = null, area = null, days, startDate }) {
   const clean = title.trim()
   if (!clean || !days.length) return
-  const id = await db.routines.add({ title: clean, time, duration, days, startDate, createdAt: Date.now() })
+  const id = await db.routines.add({ title: clean, time, duration, area, days, startDate, createdAt: Date.now() })
   await ensureRoutineInstances(startDate)
   return id
 }
@@ -24,6 +24,7 @@ export async function makeRoutineFromTask(task, days) {
     title: task.title,
     time: task.time ?? null,
     duration: task.duration ?? null,
+    area: task.area ?? null,
     days,
     startDate: task.date,
     createdAt: Date.now(),
@@ -65,6 +66,7 @@ export function ensureRoutineInstances(dateKey) {
         date: dateKey,
         time: r.time,
         duration: r.duration,
+        area: r.area ?? null,
         done: 0,
         routineId: r.id,
         routineDate: dateKey,
