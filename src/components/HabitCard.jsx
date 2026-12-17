@@ -29,7 +29,7 @@ export default function HabitCard({ habit, today, onOpen }) {
 
         {avoid ? (
           <button onClick={onOpen} className="text-right">
-            <p className="font-display text-3xl leading-none">{cleanDays(habit, logged, today)}</p>
+            <p className="font-impact text-3xl">{cleanDays(habit, logged, today)}</p>
             <p className="text-[11px] text-ink-soft">días libre</p>
           </button>
         ) : (
@@ -66,7 +66,7 @@ export default function HabitCard({ habit, today, onOpen }) {
           </div>
           <span className="flex items-center gap-1 text-sm">
             <Flame size={14} className="text-accent" />
-            {currentStreak(habit, logged, today)}
+            <span className="font-impact text-lg">{currentStreak(habit, logged, today)}</span>
           </span>
         </div>
       )}

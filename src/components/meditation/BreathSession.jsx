@@ -104,7 +104,7 @@ export default function BreathSession({ onClose }) {
           />
           <div className="relative text-center">
             <p className="font-display text-4xl">{BREATH_LABELS[phase]}</p>
-            <p className="mt-1 text-2xl tabular-nums text-ink-soft">{Math.ceil(length - t)}</p>
+            <p className="mt-2 font-impact text-4xl text-ink-soft">{Math.ceil(length - t)}</p>
           </div>
         </div>
         <p className="mt-10 text-sm tabular-nums text-ink-soft">{mmss(Math.max(0, total - elapsed))}</p>

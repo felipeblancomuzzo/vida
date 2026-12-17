@@ -82,7 +82,7 @@ export default function MeditatePage() {
 function Stat({ value, label }) {
   return (
     <div className="card px-3 py-3 text-center">
-      <p className="font-display text-3xl leading-none">{value}</p>
+      <p className="font-impact text-3xl">{value}</p>
       <p className="mt-1.5 text-[11px] text-ink-soft">{label}</p>
     </div>
   )

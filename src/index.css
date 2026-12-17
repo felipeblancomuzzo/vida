@@ -130,6 +130,17 @@ body {
   font-weight: 500;
 }
 
+/* Impacto: Archivo extendida en su peso máximo y en mayúsculas, para números y logros */
+.font-impact {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
 .card {
   @apply rounded-3xl border border-card-line bg-card backdrop-blur-xl;
 }
