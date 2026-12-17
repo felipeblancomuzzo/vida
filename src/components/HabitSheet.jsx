@@ -34,7 +34,7 @@ export default function HabitSheet({ habit, onClose }) {
 
   return (
     <Sheet as="form" title={creating ? 'Nuevo hábito' : habit.title} onClose={onClose} onSubmit={save}>
-      <div className="max-h-[70vh] overflow-y-auto pr-1">
+      <div>
         {!creating && logged && (
           <Progress habit={habit} logged={logged} today={today} />
         )}

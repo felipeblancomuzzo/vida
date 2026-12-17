@@ -11,7 +11,7 @@ const items = [
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-4 mx-auto max-w-md card rounded-full px-2">
+    <nav className="hide-on-keyboard fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] inset-x-4 mx-auto max-w-md card rounded-full px-2">
       <ul className="flex justify-around py-2">
         {items.map(({ to, label, icon: Icon }) => (
           <li key={to}>

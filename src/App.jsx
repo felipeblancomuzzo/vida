@@ -9,10 +9,12 @@ import JournalPage from './pages/JournalPage'
 import SettingsPage from './pages/SettingsPage'
 import { useEffect } from 'react'
 import { requestPersistence } from './data/backup'
+import { useKeyboardAware } from './hooks/useViewport'
 import { useSkyPhase } from './hooks/useSkyPhase'
 
 export default function App() {
   const phase = useSkyPhase()
+  useKeyboardAware()
 
   // Con la app instalada, pedir que el navegador no borre los datos
   useEffect(() => {
