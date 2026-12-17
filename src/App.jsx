@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Sky from './components/Sky'
 import BottomNav from './components/BottomNav'
+import QuickAdd from './components/QuickAdd'
 import TodayPage from './pages/TodayPage'
 import ComingSoon from './pages/ComingSoon'
 import { useSkyPhase } from './hooks/useSkyPhase'
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/arbol" element={<ComingSoon title="Tu Árbol" />} />
         </Routes>
       </main>
+      <QuickAdd />
       <BottomNav />
     </BrowserRouter>
   )

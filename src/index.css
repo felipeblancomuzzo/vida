@@ -7,6 +7,7 @@
   --color-card: var(--card);
   --color-card-line: var(--card-line);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
 
   --font-display: "Archivo Variable", sans-serif;
   --font-sans: "Archivo Variable", sans-serif;
@@ -26,6 +27,7 @@
   --card: rgb(28 40 58 / 0.38);
   --card-line: rgb(255 255 255 / 0.22);
   --accent: #f2a65e;
+  --on-accent: #2b1a10;
 }
 
 /* Día: crema que se enciende en ámbar, naranja y rojo */
@@ -38,6 +40,7 @@
   --card: rgb(255 248 234 / 0.55);
   --card-line: rgb(255 255 255 / 0.6);
   --accent: #c43f34;
+  --on-accent: #fff7ee;
 }
 
 /* Tardecita: bordó profundo que baja a rojo, naranja y una luz crema abajo a la izquierda */
@@ -53,6 +56,7 @@
   --card: rgb(67 14 20 / 0.45);
   --card-line: rgb(255 228 205 / 0.2);
   --accent: #f6c27a;
+  --on-accent: #43101a;
 }
 
 /* Noche: casi negro, violeta profundo y una línea roja en el horizonte */
@@ -69,6 +73,7 @@
   --card: rgb(14 12 20 / 0.55);
   --card-line: rgb(255 255 255 / 0.08);
   --accent: #e89a7a;
+  --on-accent: #1a0f14;
 }
 
 body {
@@ -127,4 +132,10 @@ body {
 
 .card {
   @apply rounded-3xl border border-card-line bg-card backdrop-blur-xl;
+}
+
+/* Entrada de la hoja inferior */
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }

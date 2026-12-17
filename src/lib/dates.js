@@ -6,6 +6,12 @@ export function toDateKey(date = new Date()) {
   return `${y}-${m}-${d}`
 }
 
+// Suma días a una fecha YYYY-MM-DD y devuelve otra en el mismo formato
+export function addDays(dateKey, days) {
+  const [y, m, d] = dateKey.split('-').map(Number)
+  return toDateKey(new Date(y, m - 1, d + days))
+}
+
 export function dayOfYear(date = new Date()) {
   const start = new Date(date.getFullYear(), 0, 0)
   return Math.floor((date - start) / 86_400_000)

@@ -46,7 +46,7 @@ export default function TaskList({ date }) {
           type="submit"
           disabled={!title.trim()}
           aria-label="Agregar tarea"
-          className="grid size-8 place-items-center rounded-full bg-accent text-white transition-opacity disabled:opacity-30"
+          className="grid size-8 place-items-center rounded-full bg-accent text-on-accent transition-opacity disabled:opacity-30"
         >
           <Plus size={16} />
         </button>

@@ -12,6 +12,20 @@ export function toggleTask(task) {
   return db.tasks.update(task.id, { done: task.done ? 0 : 1 })
 }
 
+export function renameTask(id, title) {
+  const clean = title.trim()
+  if (!clean) return
+  return db.tasks.update(id, { title: clean })
+}
+
+export function moveTask(id, date) {
+  return db.tasks.update(id, { date })
+}
+
+export function moveTasks(ids, date) {
+  return db.tasks.where('id').anyOf(ids).modify({ date })
+}
+
 export function deleteTask(id) {
   return db.tasks.delete(id)
 }
@@ -20,4 +34,13 @@ export async function getTasksForDate(date) {
   const tasks = await db.tasks.where('date').equals(date).toArray()
   // Pendientes primero, después por orden de creación
   return tasks.sort((a, b) => a.done - b.done || a.createdAt - b.createdAt)
+}
+
+// Tareas sin hacer de días anteriores a la fecha dada
+export function getPendingBefore(date) {
+  return db.tasks
+    .where('date')
+    .below(date)
+    .filter((t) => !t.done)
+    .toArray()
 }
