@@ -8,8 +8,8 @@
   --color-card-line: var(--card-line);
   --color-accent: var(--accent);
 
-  --font-serif: "Instrument Serif", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Archivo Variable", sans-serif;
+  --font-sans: "Archivo Variable", sans-serif;
 }
 
 /* Mañana: cielo azul, bruma blanca, franja naranja y horizonte azul noche */
@@ -55,17 +55,20 @@
   --accent: #f6c27a;
 }
 
-/* Noche: casi negro cálido con brillo naranja tenue abajo */
+/* Noche: casi negro, violeta profundo y una línea roja en el horizonte */
 :root[data-sky="night"] {
   --sky-bg:
-    radial-gradient(ellipse 80% 35% at 50% 110%, rgb(184 95 34 / 0.55), transparent),
-    linear-gradient(180deg, #050302 0%, #0d0603 35%, #2a1206 70%, #93461a 100%);
-  --glow: #b85f22;
-  --ink: #f3e6d3;
-  --ink-soft: #b59a7d;
-  --card: rgb(18 9 4 / 0.5);
-  --card-line: rgb(243 230 211 / 0.1);
-  --accent: #eea04a;
+    radial-gradient(ellipse 130% 95% at 50% 55%, transparent 55%, rgb(6 6 8 / 0.75) 100%),
+    radial-gradient(ellipse 70% 5% at 40% 63%, rgb(215 60 70 / 0.35), transparent),
+    linear-gradient(180deg, #101010 0%, #111013 12%, #121116 22%, #14121e 32%, #1a152c 40%, #22183b 45%,
+      #2e1c52 50%, #46256f 55%, #5c307c 58%, #733879 60%, #94385a 62%, #b0283b 63.5%, #3a0f18 65%,
+      #0c0c0e 67%, #1a1222 72%, #0c0b0e 80%, #0b0a0c 100%);
+  --glow: #8a4fb0;
+  --ink: #eee8f2;
+  --ink-soft: #a198b2;
+  --card: rgb(14 12 20 / 0.55);
+  --card-line: rgb(255 255 255 / 0.08);
+  --accent: #e89a7a;
 }
 
 body {
@@ -83,7 +86,7 @@ body {
 }
 
 :root[data-sky="night"] .grain {
-  opacity: 0.1;
+  opacity: 0.08;
   mix-blend-mode: screen;
 }
 
@@ -100,8 +103,26 @@ body {
   50% { opacity: var(--max); transform: scale(1); }
 }
 
+/* Luna creciente */
+.moon {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  box-shadow: -3px 3px 0 0 #f3dcb0;
+  transform: rotate(-20deg);
+  filter: drop-shadow(0 0 6px rgb(243 220 176 / 0.5));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .star { animation: none; opacity: 0.5; }
+}
+
+/* Títulos: Archivo extendida y apretada, al estilo Futurist Extended */
+.font-display {
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  font-weight: 500;
 }
 
 .card {
