@@ -111,7 +111,7 @@ function Progress({ habit, logged, today }) {
     return (
       <div className="mt-4 space-y-4">
         <div>
-          <p className="font-display text-5xl leading-none">{clean}</p>
+          <p className="font-impact text-6xl">{clean}</p>
           <p className="mt-1 text-sm text-ink-soft">{clean === 1 ? 'día libre' : 'días libre'}</p>
         </div>
         <p className="text-sm">{cleanMessage(clean)}</p>
@@ -148,7 +148,7 @@ function Stat({ icon: Icon, value, label }) {
   return (
     <div className="rounded-2xl border border-card-line bg-card px-3 py-2.5">
       <Icon size={14} className="text-accent" />
-      <p className="mt-1 font-display text-2xl leading-none">{value}</p>
+      <p className="mt-1.5 font-impact text-3xl">{value}</p>
       <p className="mt-1 text-[11px] text-ink-soft">{label}</p>
     </div>
   )

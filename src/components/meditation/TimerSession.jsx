@@ -55,7 +55,7 @@ export function Ring({ progress, children }) {
 export function DoneMessage({ minutes, onClose }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
-      <p className="font-display text-4xl">Bien hecho.</p>
+      <p className="font-impact text-5xl">Bien<br />hecho.</p>
       <p className="mt-3 text-ink-soft">{Math.max(1, Math.round(minutes))} min para vos. Tu yo de dentro de 10 años lo agradece.</p>
       <button onClick={onClose} className="mt-10 rounded-full bg-accent px-6 py-2.5 text-on-accent">
         Volver
@@ -129,7 +129,7 @@ export default function TimerSession({ onClose }) {
     <SessionShell title="Silencio" onClose={() => finish(false)}>
       <div className="flex flex-1 flex-col items-center justify-center">
         <Ring progress={Math.min(1, elapsed / total)}>
-          <p className="font-display text-6xl tabular-nums">{mmss(Math.max(0, total - elapsed))}</p>
+          <p className="font-impact text-7xl">{mmss(Math.max(0, total - elapsed))}</p>
           <p className="mt-2 text-sm text-ink-soft">{paused ? 'En pausa' : 'Respirá'}</p>
         </Ring>
       </div>
