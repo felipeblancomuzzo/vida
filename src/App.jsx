@@ -1,14 +1,19 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Sky from './components/Sky'
 import BottomNav from './components/BottomNav'
 import TodayPage from './pages/TodayPage'
 import ComingSoon from './pages/ComingSoon'
+import { useSkyPhase } from './hooks/useSkyPhase'
 
 export default function App() {
+  const phase = useSkyPhase()
+
   return (
     <BrowserRouter>
-      <main className="max-w-md mx-auto px-5 pt-10 pb-28 min-h-screen">
+      <Sky />
+      <main className="max-w-md mx-auto px-5 pt-10 pb-32 min-h-screen">
         <Routes>
-          <Route path="/" element={<TodayPage />} />
+          <Route path="/" element={<TodayPage phase={phase} />} />
           <Route path="/habitos" element={<ComingSoon title="Hábitos" />} />
           <Route path="/diario" element={<ComingSoon title="Diario" />} />
           <Route path="/meditar" element={<ComingSoon title="Meditar" />} />

@@ -1,18 +1,73 @@
 @import "tailwindcss";
 
-@theme {
-  --color-night: #0c0a09;
-  --color-surface: #1c1917;
-  --color-line: #2e2a26;
-  --color-gold: #c9a96e;
-  --color-gold-soft: #8a7550;
-  --color-parchment: #e7e0d4;
-  --color-muted: #8f877c;
+/* Colores que cambian según la hora del día (ver useSkyPhase) */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-card: var(--card);
+  --color-card-line: var(--card-line);
+  --color-accent: var(--accent);
 
-  --font-serif: "Cormorant Garamond", serif;
+  --font-serif: "Instrument Serif", serif;
   --font-sans: "Inter", sans-serif;
 }
 
+/* Mañana: cielo celeste que baja a crema y un toque de ámbar */
+:root,
+:root[data-sky="morning"] {
+  --sky-1: #5f9bd0;
+  --sky-2: #a9cbe6;
+  --sky-3: #f4e7d2;
+  --sky-4: #f6c27a;
+  --glow: #f9a94b;
+  --ink: #2b1a10;
+  --ink-soft: #6b5240;
+  --card: rgb(255 250 242 / 0.55);
+  --card-line: rgb(255 255 255 / 0.6);
+  --accent: #d9622b;
+}
+
+/* Día: crema que se enciende en ámbar y naranja */
+:root[data-sky="day"] {
+  --sky-1: #f6ecdb;
+  --sky-2: #f5dcae;
+  --sky-3: #f3b04d;
+  --sky-4: #e5652a;
+  --glow: #ffd27a;
+  --ink: #2b1a10;
+  --ink-soft: #6e4f36;
+  --card: rgb(255 248 236 / 0.6);
+  --card-line: rgb(255 255 255 / 0.65);
+  --accent: #c7461d;
+}
+
+/* Noche: marrón profundo con brillo naranja abajo */
+:root[data-sky="night"] {
+  --sky-1: #1c0d06;
+  --sky-2: #2e1609;
+  --sky-3: #6a3410;
+  --sky-4: #e8892f;
+  --glow: #f4a445;
+  --ink: #f6ead8;
+  --ink-soft: #c9ae90;
+  --card: rgb(40 20 10 / 0.45);
+  --card-line: rgb(246 234 216 / 0.14);
+  --accent: #f2a649;
+}
+
 body {
-  @apply bg-night text-parchment font-sans antialiased;
+  @apply text-ink font-sans antialiased;
+  background: var(--sky-1);
+  transition: color 1s ease;
+}
+
+/* Grano de película sobre los degradados */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+.card {
+  @apply rounded-3xl border border-card-line bg-card backdrop-blur-xl;
 }
