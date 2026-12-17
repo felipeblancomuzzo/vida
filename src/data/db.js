@@ -14,3 +14,8 @@ db.version(2).stores({
   tasks: '++id, date, done, routineId, [routineId+routineDate]',
   routines: '++id',
 })
+
+// v3: ajustes y textos personales (por ejemplo, "tu yo en 10 años")
+db.version(3).stores({
+  settings: '&key',
+})

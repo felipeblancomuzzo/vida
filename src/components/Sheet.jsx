@@ -17,7 +17,7 @@ export default function Sheet({ title, onClose, children, as: Tag = 'div', ...pr
 
       <Tag {...props} className="card relative mx-3 mb-3 w-full max-w-md rounded-[2rem] p-5 animate-[sheet-in_200ms_ease-out]">
         <div className="flex items-center justify-between">
-          <p className="font-display text-xl">{title}</p>
+          <p className="font-display text-xl first-letter:uppercase">{title}</p>
           <button type="button" onClick={onClose} aria-label="Cerrar" className="text-ink-soft">
             <X size={20} />
           </button>
