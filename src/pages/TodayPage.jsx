@@ -48,7 +48,7 @@ export default function TodayPage({ phase }) {
       </header>
 
       <ClosingInvite date={today} phase={phase} />
-      <MorningCard date={today} />
+      <MorningCard date={today} phase={phase} />
       <OmerToday />
 
       <PendingBanner date={today} />

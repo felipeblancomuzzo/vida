@@ -9,8 +9,10 @@ import { quoteOfTheDay } from '../content/quotes'
 import { addDays, keyToDate } from '../lib/dates'
 
 // "Abrazar el día": cita, tu Intención, lo que anoche dijiste que ibas a mejorar y tu yo en 10 años
-export default function MorningCard({ date }) {
-  const quote = quoteOfTheDay(keyToDate(date))
+const LABELS = { morning: 'Abrazar el día', day: 'Seguir el camino', evening: 'Soltar el día', night: 'Soltar el día' }
+
+export default function MorningCard({ date, phase = 'morning' }) {
+  const quote = quoteOfTheDay(keyToDate(date), phase)
   const yesterday = useLiveQuery(() => getEntry(addDays(date, -1)), [date])
   const futureSelf = useLiveQuery(getFutureSelf, [])
   const [initial, setInitial] = useState(null)
@@ -21,7 +23,7 @@ export default function MorningCard({ date }) {
 
   return (
     <div className="card p-6">
-      <p className="text-[11px] uppercase tracking-[0.2em] text-accent">Abrazar el día</p>
+      <p className="text-[11px] uppercase tracking-[0.2em] text-accent">{LABELS[phase]}</p>
       <p className="mt-3 font-display text-xl leading-snug">“{quote.text}”</p>
       <p className="mt-2 text-sm text-ink-soft">— {quote.author}</p>
 

@@ -12,7 +12,7 @@ export default function TimeFields({ time, duration, onTime, onDuration }) {
           type="time"
           value={time ?? ''}
           onChange={(e) => onTime(e.target.value || null)}
-          className="rounded-full border border-card-line bg-card px-4 py-1.5 text-sm outline-none [color-scheme:light_dark]"
+          className="rounded-full border border-card-line bg-card px-4 py-1.5 text-base outline-none [color-scheme:light_dark]"
         />
       </label>
 

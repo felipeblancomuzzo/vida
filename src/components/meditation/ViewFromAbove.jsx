@@ -4,14 +4,18 @@ import { DoneMessage, useElapsed } from './TimerSession'
 import { VIEW_FROM_ABOVE } from '../../content/meditations'
 import { playBell, startAmbient } from '../../lib/sound'
 import { saveSession } from '../../data/meditation'
+import VoicePicker from './VoicePicker'
+import { speak, stopSpeaking, voiceSupported } from '../../lib/voice'
 
-const STEP_SECONDS = 30
+const STEP_SECONDS = 32
 
-// Meditación guiada: un texto cada 30 segundos y círculos que se alejan
+// Meditación guiada: una frase cada 32 segundos, leída por una voz calma, y círculos que se alejan
 export default function ViewFromAbove({ onClose }) {
   const [stage, setStage] = useState('setup')
   const elapsed = useElapsed(stage === 'running')
   const ambientRef = useRef(null)
+  const [voiceOn, setVoiceOn] = useState(voiceSupported())
+  const [voice, setVoice] = useState(null)
   const step = Math.min(VIEW_FROM_ABOVE.length - 1, Math.floor(elapsed / STEP_SECONDS))
   const total = VIEW_FROM_ABOVE.length * STEP_SECONDS
   // Hasta la mitad se aleja; después vuelve
@@ -20,12 +24,15 @@ export default function ViewFromAbove({ onClose }) {
 
   function start() {
     playBell()
-    ambientRef.current = startAmbient('wind')
+    ambientRef.current = startAmbient('wind', voiceOn ? 0.45 : 1)
+    // La primera frase se dice dentro del toque en "Comenzar" (iPhone lo exige para habilitar la voz)
+    if (voiceOn) speak(VIEW_FROM_ABOVE[0], { voice })
     setStage('running')
   }
 
   async function finish(completed) {
     ambientRef.current?.stop()
+    stopSpeaking()
     const mins = completed ? total / 60 : elapsed / 60
     if (completed) playBell({ pitch: 196 })
     if (mins >= 1) {
@@ -38,7 +45,18 @@ export default function ViewFromAbove({ onClose }) {
     if (stage === 'running' && elapsed >= total) finish(true)
   }, [elapsed]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => () => ambientRef.current?.stop(), [])
+  // Cada frase nueva se lee en voz alta
+  useEffect(() => {
+    if (stage === 'running' && voiceOn && step > 0) speak(VIEW_FROM_ABOVE[step], { voice })
+  }, [step]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(
+    () => () => {
+      ambientRef.current?.stop()
+      stopSpeaking()
+    },
+    [],
+  )
 
   if (stage === 'done') {
     return (
@@ -54,8 +72,12 @@ export default function ViewFromAbove({ onClose }) {
         <div className="flex flex-1 flex-col justify-center gap-4">
           <p className="font-display text-4xl leading-tight">Alejate para ver mejor.</p>
           <p className="text-ink-soft">
-            Unos {Math.round(total / 60)} minutos. Leé cada frase, cerrá los ojos y dejá que la imagen se arme sola.
+            Unos {Math.round(total / 60)} minutos. Cerrá los ojos: una voz te va guiando y vos dejás que la imagen se
+            arme sola.
           </p>
+          <div className="mt-4">
+            <VoicePicker enabled={voiceOn} onEnabled={setVoiceOn} onVoice={setVoice} />
+          </div>
         </div>
         <button onClick={start} className="w-full rounded-full bg-accent py-3.5 text-on-accent">
           Comenzar

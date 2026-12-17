@@ -55,7 +55,7 @@ export default function JournalPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar en el diario"
-            className="flex-1 bg-transparent text-sm outline-none placeholder:text-ink-soft/70"
+            className="flex-1 bg-transparent text-base outline-none placeholder:text-ink-soft/70"
           />
         </label>
 
