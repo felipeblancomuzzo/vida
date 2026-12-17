@@ -1,4 +1,8 @@
+import { useEffect } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import TaskList from '../components/TaskList'
+import Inbox from '../components/Inbox'
+import { ensureRoutineInstances, getRoutines } from '../data/routines'
 import PendingBanner from '../components/PendingBanner'
 import Timeline from '../components/Timeline'
 import { quoteOfTheDay } from '../content/quotes'
@@ -15,6 +19,12 @@ export default function TodayPage({ phase }) {
   const now = new Date()
   const quote = quoteOfTheDay(now)
   const today = toDateKey(now)
+
+  // Cada vez que cambian las rutinas (o el día), crea las repeticiones que tocan hoy
+  const routinesVersion = useLiveQuery(getRoutines, [])
+  useEffect(() => {
+    ensureRoutineInstances(today)
+  }, [today, routinesVersion])
   const label = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
@@ -36,6 +46,7 @@ export default function TodayPage({ phase }) {
       <PendingBanner date={today} />
       <Timeline date={today} />
       <TaskList date={today} />
+      <Inbox />
     </section>
   )
 }

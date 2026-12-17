@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { addTask } from '../data/tasks'
+import { addRoutine } from '../data/routines'
 import { toDateKey, addDays } from '../lib/dates'
+import { weekdayOf } from '../lib/repeat'
 import Sheet from './Sheet'
 import TimeFields from './TimeFields'
+import RepeatFields from './RepeatFields'
+
+const WHEN = [
+  ['today', 'Hoy'],
+  ['tomorrow', 'Mañana'],
+  ['inbox', 'Sin fecha'],
+]
 
 // Botón flotante + hoja inferior para anotar algo en segundos, desde cualquier pantalla
 export default function QuickAdd() {
@@ -12,6 +21,7 @@ export default function QuickAdd() {
   const [when, setWhen] = useState('today')
   const [time, setTime] = useState(null)
   const [duration, setDuration] = useState(30)
+  const [days, setDays] = useState([])
   const [saved, setSaved] = useState(false)
   const inputRef = useRef(null)
 
@@ -19,13 +29,20 @@ export default function QuickAdd() {
     if (open) setTimeout(() => inputRef.current?.focus(), 50)
   }, [open])
 
+  const today = toDateKey()
+  const date = when === 'today' ? today : when === 'tomorrow' ? addDays(today, 1) : null
+
   async function handleSubmit(e) {
     e.preventDefault()
     if (!title.trim()) return
-    const today = toDateKey()
-    await addTask(title, when === 'today' ? today : addDays(today, 1), { time, duration: time ? duration : null })
+    const schedule = { time: date ? time : null, duration: date && time ? duration : null }
+
+    if (date && days.length) await addRoutine({ title, days, startDate: date, ...schedule })
+    else await addTask(title, date, schedule)
+
     setTitle('')
     setTime(null)
+    setDays([])
     setSaved(true)
     setTimeout(() => setSaved(false), 1200)
     inputRef.current?.focus()
@@ -51,29 +68,29 @@ export default function QuickAdd() {
             className="mt-4 w-full bg-transparent text-lg outline-none placeholder:text-ink-soft/70"
           />
 
-          <div className="mt-5 border-t border-card-line pt-4">
-            <TimeFields time={time} duration={duration} onTime={setTime} onDuration={setDuration} />
+          <div className="mt-4 flex gap-2">
+            {WHEN.map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setWhen(value)}
+                className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                  when === value ? 'border-accent bg-accent text-on-accent' : 'border-card-line text-ink-soft'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-3">
-            <div className="flex gap-2">
-              {[
-                ['today', 'Hoy'],
-                ['tomorrow', 'Mañana'],
-              ].map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setWhen(value)}
-                  className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                    when === value ? 'border-accent bg-accent text-on-accent' : 'border-card-line text-ink-soft'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+          {date && (
+            <div className="mt-4 space-y-4 border-t border-card-line pt-4">
+              <TimeFields time={time} duration={duration} onTime={setTime} onDuration={setDuration} />
+              <RepeatFields days={days} onChange={setDays} startDay={weekdayOf(date)} />
             </div>
+          )}
 
+          <div className="mt-5 flex justify-end">
             <button
               type="submit"
               disabled={!title.trim()}

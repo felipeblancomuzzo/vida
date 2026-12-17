@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Check, X, ArrowRight, Clock } from 'lucide-react'
+import { Check, X, ArrowRight, Clock, Repeat } from 'lucide-react'
 import { toggleTask, deleteTask, renameTask, moveTask } from '../data/tasks'
 import { addDays } from '../lib/dates'
-import ScheduleSheet from './ScheduleSheet'
+import TaskSheet from './TaskSheet'
 
 export default function TaskItem({ task }) {
   const done = Boolean(task.done)
@@ -52,14 +52,15 @@ export default function TaskItem({ task }) {
           className={`flex-1 text-left transition-opacity ${done ? 'line-through opacity-45' : ''}`}
         >
           {task.title}
+          {task.routineId && <Repeat size={12} className="ml-1.5 inline text-ink-soft" aria-label="Se repite" />}
         </button>
       )}
 
       {!done && !editing && (
         <button
           onClick={() => setScheduling(true)}
-          aria-label="Ponerle hora"
-          title="Ponerle hora"
+          aria-label="Hora y repetición"
+          title="Hora y repetición"
           className="text-ink-soft opacity-40 transition-opacity hover:opacity-100 md:opacity-0 md:group-hover:opacity-100"
         >
           <Clock size={16} />
@@ -79,7 +80,7 @@ export default function TaskItem({ task }) {
 
       {!editing && (
         <button
-          onClick={() => deleteTask(task.id)}
+          onClick={() => deleteTask(task)}
           aria-label="Borrar tarea"
           title="Borrar"
           className="text-ink-soft opacity-40 transition-opacity hover:opacity-100 md:opacity-0 md:group-hover:opacity-100"
@@ -88,7 +89,7 @@ export default function TaskItem({ task }) {
         </button>
       )}
 
-      {scheduling && <ScheduleSheet task={task} onClose={() => setScheduling(false)} />}
+      {scheduling && <TaskSheet task={task} onClose={() => setScheduling(false)} />}
     </li>
   )
 }
