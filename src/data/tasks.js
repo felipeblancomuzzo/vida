@@ -2,10 +2,15 @@ import { db } from './db'
 
 // Capa de datos de tareas: las pantallas usan estas funciones, nunca la base directo
 
-export function addTask(title, date) {
+export function addTask(title, date, { time = null, duration = null } = {}) {
   const clean = title.trim()
   if (!clean) return
-  return db.tasks.add({ title: clean, date, done: 0, createdAt: Date.now() })
+  return db.tasks.add({ title: clean, date, time, duration, done: 0, createdAt: Date.now() })
+}
+
+// Hora "HH:MM" y duración en minutos; null en ambos quita la hora
+export function scheduleTask(id, time, duration) {
+  return db.tasks.update(id, { time, duration: time ? duration : null })
 }
 
 export function toggleTask(task) {

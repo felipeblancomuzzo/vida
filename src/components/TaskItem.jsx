@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { Check, X, ArrowRight } from 'lucide-react'
+import { Check, X, ArrowRight, Clock } from 'lucide-react'
 import { toggleTask, deleteTask, renameTask, moveTask } from '../data/tasks'
 import { addDays } from '../lib/dates'
+import ScheduleSheet from './ScheduleSheet'
 
 export default function TaskItem({ task }) {
   const done = Boolean(task.done)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(task.title)
+  const [scheduling, setScheduling] = useState(false)
 
   function startEditing() {
     setDraft(task.title)
@@ -55,6 +57,17 @@ export default function TaskItem({ task }) {
 
       {!done && !editing && (
         <button
+          onClick={() => setScheduling(true)}
+          aria-label="Ponerle hora"
+          title="Ponerle hora"
+          className="text-ink-soft opacity-40 transition-opacity hover:opacity-100 md:opacity-0 md:group-hover:opacity-100"
+        >
+          <Clock size={16} />
+        </button>
+      )}
+
+      {!done && !editing && (
+        <button
           onClick={() => moveTask(task.id, addDays(task.date, 1))}
           aria-label="Pasar a mañana"
           title="Pasar a mañana"
@@ -74,6 +87,8 @@ export default function TaskItem({ task }) {
           <X size={16} />
         </button>
       )}
+
+      {scheduling && <ScheduleSheet task={task} onClose={() => setScheduling(false)} />}
     </li>
   )
 }

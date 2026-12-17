@@ -1,5 +1,6 @@
 import TaskList from '../components/TaskList'
 import PendingBanner from '../components/PendingBanner'
+import Timeline from '../components/Timeline'
 import { quoteOfTheDay } from '../content/quotes'
 import { toDateKey } from '../lib/dates'
 
@@ -33,6 +34,7 @@ export default function TodayPage({ phase }) {
       </div>
 
       <PendingBanner date={today} />
+      <Timeline date={today} />
       <TaskList date={today} />
     </section>
   )

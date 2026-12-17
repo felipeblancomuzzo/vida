@@ -16,3 +16,21 @@ export function dayOfYear(date = new Date()) {
   const start = new Date(date.getFullYear(), 0, 0)
   return Math.floor((date - start) / 86_400_000)
 }
+
+// "HH:MM" <-> minutos desde medianoche
+export function timeToMinutes(time) {
+  const [h, m] = time.split(':').map(Number)
+  return h * 60 + m
+}
+
+export function minutesToTime(total) {
+  const t = ((total % 1440) + 1440) % 1440
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
+}
+
+export function formatDuration(min) {
+  if (min < 60) return `${min} min`
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  return m ? `${h} h ${m}` : `${h} h`
+}
