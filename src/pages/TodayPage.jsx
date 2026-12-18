@@ -12,6 +12,8 @@ import TodayHabits from '../components/TodayHabits'
 import { OmerToday } from '../components/tree/OmerCard'
 import MorningCard, { ClosingInvite } from '../components/MorningCard'
 import { todayKey, keyToDate } from '../lib/dates'
+import PauseDayCards from '../components/week/PauseDay'
+import { isPauseDay } from '../data/weekly'
 
 const greetings = {
   morning: 'Buen día',
@@ -32,6 +34,7 @@ export default function TodayPage({ phase }) {
   // Punto en Ajustes si pasaron más de 14 días sin guardar una copia
   const lastBackup = useLiveQuery(getLastBackup, [])
   const backupDue = lastBackup !== undefined && (!lastBackup || Date.now() - new Date(lastBackup) > 14 * 86_400_000)
+  const pause = useLiveQuery(() => isPauseDay(today), [today])
   const label = keyToDate(today).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
@@ -44,18 +47,30 @@ export default function TodayPage({ phase }) {
             {backupDue && <span className="absolute right-0 top-0 size-2 rounded-full bg-accent" />}
           </Link>
         </div>
-        <h1 className="font-display text-5xl leading-[0.95] mt-2">{greetings[phase]}.</h1>
+        <h1 className="font-display text-5xl leading-[0.95] mt-2">{pause ? 'Día de pausa' : greetings[phase]}.</h1>
       </header>
 
       <ClosingInvite date={today} phase={phase} />
       <MorningCard date={today} phase={phase} />
       <OmerToday />
 
-      <PendingBanner date={today} />
-      <Timeline date={today} />
-      <TodayHabits date={today} />
-      <TaskList date={today} />
-      <Inbox />
+      {pause ? (
+        <>
+          <TodayHabits date={today} />
+          <PauseDayCards>
+            <Timeline date={today} />
+            <TaskList date={today} />
+          </PauseDayCards>
+        </>
+      ) : (
+        <>
+          <PendingBanner date={today} />
+          <Timeline date={today} />
+          <TodayHabits date={today} />
+          <TaskList date={today} />
+          <Inbox />
+        </>
+      )}
     </section>
   )
 }

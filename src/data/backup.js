@@ -2,7 +2,7 @@ import { db } from './db'
 
 // Respaldo: todos tus datos en un archivo .json que podés guardar donde quieras
 
-const TABLES = ['tasks', 'routines', 'habits', 'habitLogs', 'journal', 'settings', 'sessions', 'challenge']
+const TABLES = ['tasks', 'routines', 'habits', 'habitLogs', 'journal', 'settings', 'sessions', 'challenge', 'reviews']
 
 export async function exportData() {
   const tables = {}

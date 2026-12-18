@@ -29,3 +29,8 @@ db.version(4).stores({
 db.version(5).stores({
   challenge: '&day',
 })
+
+// v6: revisión semanal (una por semana, clave = lunes de esa semana)
+db.version(6).stores({
+  reviews: '&week',
+})
