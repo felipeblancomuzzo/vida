@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Download, Upload, ShieldCheck, Smartphone } from 'lucide-react'
+import RhythmSettings from '../components/week/RhythmSettings'
 import { exportData, importData, getLastBackup, getCounts, isPersisted, requestPersistence } from '../data/backup'
 
 const fmt = (iso) =>
@@ -94,6 +95,8 @@ export default function SettingsPage() {
 
         {message && <p className="text-sm">{message}</p>}
       </div>
+
+      <RhythmSettings />
 
       <div className="card space-y-3 p-6">
         <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-accent">

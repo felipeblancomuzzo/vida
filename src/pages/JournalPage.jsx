@@ -5,6 +5,10 @@ import FutureSelfCard from '../components/FutureSelf'
 import JournalForm from '../components/JournalForm'
 import MonthCalendar from '../components/MonthCalendar'
 import Sheet from '../components/Sheet'
+import WeekSummary from '../components/week/WeekSummary'
+import WeekReview from '../components/week/WeekReview'
+import LifeWeeks from '../components/week/LifeWeeks'
+import { CalendarRange } from 'lucide-react'
 import { getEntriesInMonth, searchEntries, getFutureSelf } from '../data/journal'
 import { CLOSING_QUESTION } from '../content/journalPrompts'
 import { todayKey } from '../lib/dates'
@@ -19,6 +23,7 @@ export default function JournalPage() {
   const [month, setMonth] = useState(today.slice(0, 7))
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(null)
+  const [weekOpen, setWeekOpen] = useState(false)
 
   const entries = useLiveQuery(() => getEntriesInMonth(month), [month]) ?? []
   const results = useLiveQuery(() => searchEntries(query), [query]) ?? []
@@ -45,6 +50,11 @@ export default function JournalPage() {
         </div>
         <p className="mt-3 text-[11px] text-ink-soft">Se guarda solo.</p>
       </div>
+
+      <button onClick={() => setWeekOpen(true)} className="card flex w-full items-center gap-3 px-5 py-4 text-left">
+        <CalendarRange size={18} className="text-accent" />
+        <span className="flex-1 text-sm">Tu semana: resumen y revisión</span>
+      </button>
 
       <div className="card p-6">
         <p className="text-[11px] uppercase tracking-[0.2em] text-accent">Historial</p>
@@ -82,6 +92,17 @@ export default function JournalPage() {
           )}
         </div>
       </div>
+
+      <LifeWeeks />
+
+      {weekOpen && (
+        <Sheet title="Tu semana" onClose={() => setWeekOpen(false)}>
+          <div className="mt-4 space-y-8">
+            <WeekSummary />
+            <WeekReview />
+          </div>
+        </Sheet>
+      )}
 
       {selected && (
         <Sheet title={longDate(selected)} onClose={() => setSelected(null)}>
