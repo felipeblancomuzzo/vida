@@ -13,6 +13,7 @@ import { OmerToday } from '../components/tree/OmerCard'
 import MorningCard, { ClosingInvite } from '../components/MorningCard'
 import { todayKey, keyToDate } from '../lib/dates'
 import PauseDayCards from '../components/week/PauseDay'
+import { FocusCard } from '../components/focus/FocusHost'
 import { isPauseDay } from '../data/weekly'
 
 const greetings = {
@@ -68,6 +69,7 @@ export default function TodayPage({ phase }) {
           <Timeline date={today} />
           <TodayHabits date={today} />
           <TaskList date={today} />
+          <FocusCard />
           <Inbox />
         </>
       )}

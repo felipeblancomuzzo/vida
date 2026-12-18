@@ -23,7 +23,8 @@ export async function getVoiceSessions() {
 export async function getMeditationStats() {
   const today = todayKey()
   const weekStart = addDays(today, -6)
-  const rows = await db.sessions.where('date').aboveOrEqual(addDays(today, -400)).toArray()
+  // El foco (pomodoro) se guarda en la misma tabla pero no cuenta como meditación
+  const rows = await db.sessions.where('date').aboveOrEqual(addDays(today, -400)).filter((r) => r.kind !== 'focus').toArray()
   const byDate = new Map()
   for (const r of rows) byDate.set(r.date, (byDate.get(r.date) ?? 0) + (r.minutes ?? 0))
 

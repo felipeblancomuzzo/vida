@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Timer } from 'lucide-react'
+import { getFocusForTask } from '../data/focus'
+import { openFocus } from '../lib/focusStore'
 import Sheet from './Sheet'
 import TimeFields from './TimeFields'
 import RepeatFields from './RepeatFields'
@@ -14,6 +18,7 @@ export default function TaskSheet({ task, onClose }) {
   const [days, setDays] = useState([])
   const [routine, setRoutine] = useState(null)
   const [area, setArea] = useState(task.area ?? null)
+  const focusMinutes = useLiveQuery(() => getFocusForTask(task.id), [task.id])
 
   useEffect(() => {
     if (!task.routineId) return
@@ -42,6 +47,20 @@ export default function TaskSheet({ task, onClose }) {
         {task.title}
         {routine && <span> · {repeatLabel(routine.days)}</span>}
       </p>
+
+      {!task.done && (
+        <button
+          type="button"
+          onClick={() => {
+            onClose()
+            openFocus(task.id)
+          }}
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-card-line py-2.5 text-sm"
+        >
+          <Timer size={16} className="text-accent" /> Enfocarme en esta tarea
+          {focusMinutes > 0 && <span className="text-ink-soft">· {focusMinutes} min hasta ahora</span>}
+        </button>
+      )}
 
       <div className="mt-5">
         <TimeFields time={time} duration={duration} onTime={setTime} onDuration={setDuration} />
