@@ -19,6 +19,7 @@ export default function WeekSummary() {
         <Stat value={s.tasksDone} label={`tareas hechas${s.tasksTotal ? ` de ${s.tasksTotal}` : ''}`} />
         <Stat value={s.habitRate === null ? '–' : `${s.habitRate}%`} label="de tus hábitos" />
         <Stat value={s.meditationMinutes} label="min de meditación" />
+        <Stat value={s.focusMinutes} label="min de foco" />
         <Stat value={`${s.closedDays}/${s.days}`} label="días cerrados" />
       </div>
 

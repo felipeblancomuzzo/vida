@@ -24,7 +24,12 @@ export async function getWeekLight() {
   })
 
   const sessions = await db.sessions.where('date').between(from, today, true, true).toArray()
-  sessions.forEach(() => add('tiferet'))
+  const taskAreas = new Map((await db.tasks.toArray()).map((t) => [t.id, t.area]))
+  sessions.forEach((s) => {
+    // Meditar ilumina Equilibrio; un foco ilumina el área de su tarea (o Trabajo y logros)
+    if (s.kind === 'focus') add(taskAreas.get(s.taskId) ?? 'netzaj')
+    else add('tiferet')
+  })
 
   const journal = await db.journal.where('date').between(from, today, true, true).toArray()
   journal.forEach((e) => {

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Sky from './components/Sky'
 import BottomNav from './components/BottomNav'
 import QuickAdd from './components/QuickAdd'
+import FocusHost from './components/focus/FocusHost'
 import TodayPage from './pages/TodayPage'
 import HabitsPage from './pages/HabitsPage'
 import JournalPage from './pages/JournalPage'
@@ -37,6 +38,7 @@ export default function App() {
         </Routes>
       </main>
       <QuickAdd />
+      <FocusHost />
       <BottomNav />
     </BrowserRouter>
   )
